@@ -41,5 +41,5 @@ Current limitations: antialiasing, greyscale and image blur are not simulated ye
 
 Feedback, test prints and measured limits from other printers are very welcome!
 <img width="1374" height="1046" alt="image" src="https://github.com/user-attachments/assets/fdc484cc-f8d6-4694-bb0d-700f96b7c873" />
-
+<img width="2144" height="1338" alt="image" src="https://github.com/user-attachments/assets/2f215ad0-2c97-452a-83cb-7c6c6eb0d229" />
 
