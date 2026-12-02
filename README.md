@@ -1,4 +1,4 @@
-# resin-voxel-line-preview
+# voxel line preview for resin prints
 Preview voxel lines, pixel lines and layer lines on your STL before resin printing, and find the best print orientation. Runs in your browser.
 Title
 Resin Voxel Line & Layer Line Preview – Print Orientation Optimizer for MSLA / LCD Resin 3D Printing
