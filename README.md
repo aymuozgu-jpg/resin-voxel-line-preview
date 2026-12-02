@@ -3,16 +3,8 @@ Preview voxel lines, pixel lines and layer lines on your STL before resin printi
 Title
 Resin Voxel Line & Layer Line Preview – Print Orientation Optimizer for MSLA / LCD Resin 3D Printing
 
-Short description (for teaser or subtitle fields)
-See voxel lines, pixel lines and layer lines on your STL before printing, then orient your model for a smoother resin print surface. Free, runs in your browser.
 
-Description
-
-Tired of voxel lines, pixel lines and layer lines showing up on your resin prints after hours of printing? This tool lets you see them before you print.
-
-Resin Orientation is a browser-based tool for MSLA, LCD, DLP and SLA resin 3D printers. Load your STL and it calculates where visible stair stepping will appear on the surface. It shows both pixel steps (XY voxel lines) from the LCD pixel grid and layer steps (Z layer lines) from the layer height, drawn as the actual lines on your model. Then you can rotate and position the model so these artifacts end up where they don't matter.
-
-Main purpose: detect voxel lines and layer lines before printing
+Main purpose:
 
 Pixel stair stepping (XY voxel lines) and layer stair stepping (Z layer lines) are drawn as real lines on the 3D model, based on your printer's pixel size (X/Y) and layer height.
 Lines are rated by their real spacing on the surface: the closer the lines, the less visible they are. Set your own visibility limit and everything finer is hidden.
