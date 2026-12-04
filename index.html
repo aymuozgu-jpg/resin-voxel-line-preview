@@ -177,13 +177,19 @@ header .title-group .ver{margin-left:0;white-space:nowrap}
   .app>.mid{grid-column:2;grid-row:1/3}
   .app>.res{grid-column:1;grid-row:2}
 }
+/* Public page-view counter; independent of the 3D application. */
+#pageHits{display:inline-flex;align-items:center;min-height:20px;white-space:nowrap;flex:none;color:var(--mute);font-size:12px}
+#pageHits[hidden],#pageHits [hidden]{display:none!important}
+#pageHits img{display:block;height:20px;width:auto;max-width:100%}
+#pageHits a{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
 <div id="startup" role="status" aria-live="polite"><div class="startbox"><h2>Voxel &amp; Layer Line Analyzer</h2><p id="startstatus">3D-Bibliothek wird geladen …</p><p id="startdetail" class="small"></p><div class="row" id="startactions" hidden><button id="startretry">Erneut versuchen</button><button id="startlocal">Three.js lokal laden</button><input id="startfile" type="file" accept=".js,application/javascript,text/javascript"></div><p id="starthelp" class="small" hidden><a href="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" target="_blank" rel="noopener noreferrer" id="startlink">Originalbibliothek Three.js r147 öffnen</a><span id="starttip"></span></p></div></div>
 <header>
-  <div class="title-group"><h1 data-t="title">Voxel &amp; Layer Line Analyzer</h1><span class="ver">v1.2.13 · CT2</span>
+  <div class="title-group"><h1 data-t="title">Voxel &amp; Layer Line Analyzer</h1><span class="ver">v1.2.14 · CT2</span>
     <span class="baba-credit">Baba-G</span>
+    <span id="pageHits" hidden><a href="https://hits.sh/aymuozgu-jpg.github.io/resin-voxel-line-preview/" target="_blank" rel="noopener noreferrer" aria-label="Hits – page views"><img id="pageHitsImg" alt="Hits" referrerpolicy="no-referrer" hidden><span id="pageHitsFallback">Hits —</span></a></span>
   </div>
   <p data-t="subtitle"></p>
   <div class="hc">
@@ -1769,7 +1775,7 @@ let DL = null;
 try { if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).catch(() => {}); } catch (e) {}
 function buildSTL(r) {
   const M = S.M, {u, v, d, tx, ty} = r.pl, n = M.n, buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf), pos = M.pos, nr = M.nrm;
-  const head = 'Voxel & Layer Line Analyzer v1.2.13'; for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
+  const head = 'Voxel & Layer Line Analyzer v1.2.14'; for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
   dv.setUint32(80, n, true);
   let zmin = Infinity; for (let i = 0; i < M.V; i++) { const z = M.verts[i*3]*d[0] + M.verts[i*3+1]*d[1] + M.verts[i*3+2]*d[2]; if (z < zmin) zmin = z; }
   for (let t = 0; t < n; t++) {
@@ -2009,6 +2015,20 @@ buildEnv(120); fitCam();
   $('startretry').onclick=attempt;$('startlocal').onclick=()=>$('startfile').click();
   $('startfile').onchange=async e=>{const f=e.target.files[0];if(!f||running||started)return;running=true;actions.hidden=true;help.hidden=true;status.textContent=T.loading;const url=URL.createObjectURL(f);try{if(await load(url,2500)||ready())boot();else{status.textContent=T.bad;detail.textContent='Three.js r147';actions.hidden=false;help.hidden=false}}finally{URL.revokeObjectURL(url);running=false;e.target.value=''}};
   attempt();
+})();
+</script>
+<script>
+(()=>{
+  // Count only public GitHub Pages opens, not local/offline copies.
+  const path=location.pathname;
+  if(location.protocol!=='https:' || location.hostname!=='aymuozgu-jpg.github.io' || !['/resin-voxel-line-preview/','/resin-voxel-line-preview/index.html','/resin-voxel-line-preview'].includes(path))return;
+  const wrap=document.getElementById('pageHits'), img=document.getElementById('pageHitsImg'), fallback=document.getElementById('pageHitsFallback');
+  img.onload=()=>{img.hidden=false;fallback.hidden=true};
+  img.onerror=()=>{img.hidden=true;fallback.hidden=false};
+  wrap.hidden=false;
+  // The canonical counter key is independent of page version and query string.
+  // A fresh cache-busting query avoids reusing a previously loaded badge.
+  img.src='https://hits.sh/aymuozgu-jpg.github.io/resin-voxel-line-preview.svg?view=total&label=Hits&color=5a3ff0&labelColor=30323a&_='+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 })();
 </script>
 </body>
