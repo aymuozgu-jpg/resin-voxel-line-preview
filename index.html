@@ -21,6 +21,7 @@ header p{margin:0;color:var(--mute);font-size:14px;flex:1 1 260px}
 .hc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sw{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer;min-height:40px}
 .sw input{width:18px;height:18px;accent-color:var(--uv)}
+.hc .header-control{display:flex;align-items:center;gap:6px;min-height:40px}.hc .header-icon{width:21px;height:21px;flex:none;display:block;color:var(--ink)}.hc .header-globe{color:light-dark(#218b16,#59eb35)}
 select{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
 .app{display:grid;grid-template-columns:310px minmax(0,1fr) 340px;gap:12px;padding:0 max(2vw,14px) 20px;align-items:start}
 .pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
@@ -148,7 +149,7 @@ header .title-group .ver{margin-left:0;white-space:nowrap}
 :is(.setting-fold,.part-fold,.detail-fold)[open]>summary{border-bottom:1px solid var(--line);background:var(--uvs)}
 .fold-body{padding:10px 13px 13px}
 .part-fold{padding:0;min-width:0;overflow:hidden;margin-top:8px}.part-fold>summary{font-size:13px;min-height:36px;padding:8px}.part-fold>.fold-body{padding:8px}
-.run-panel{padding:8px}.run-panel #go{margin:0;line-height:1.3;font-size:13px;padding:8px 5px}
+.run-panel{padding:8px}.run-panel #go{margin:0;line-height:1.3;font-size:13px;padding:8px 5px;text-align:left}
 .run-panel #status{font-size:11.5px;overflow-wrap:anywhere;min-height:0}.run-panel #status:empty{display:none}
 .printer-selects{display:grid;gap:7px}.printer-selects label{display:grid;gap:3px;font-size:13px;font-weight:600}.printer-selects select{width:100%;font-size:13px;min-height:36px}.printer-selects p{margin:0;font-weight:400}.printer-selects a{color:var(--uv);overflow-wrap:anywhere}.printer-selects select:disabled{opacity:.55}
 #printerCatalogInfo{margin:6px 0 0}
@@ -182,23 +183,22 @@ header .title-group .ver{margin-left:0;white-space:nowrap}
 #pageHits[hidden],#pageHits [hidden]{display:none!important}
 #pageHits img{display:block;height:20px;width:auto;max-width:100%}
 #pageHits a{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-#cutPanel{pointer-events:auto;background:rgba(25,27,34,.97);color:#e9e9ee;border:1px solid #525664;border-radius:8px;padding:8px 11px;width:340px;max-width:100%;box-shadow:0 3px 12px #0004;--ink:#e9e9ee;--bg:#222730;--mute:#bdc5d0;--line:#525664}
-#cutPanel h2{font-size:13px;margin:0 0 6px}#cutPanel .cutRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}#cutPanel #cutLayerNav.hide{display:none}#cutPanel select{width:auto;min-width:55px}#cutPanel input[type=range]{width:100%;margin:5px 0}#cutPanel .small{font-size:11px;margin:4px 0 0;color:#bdc5d0}#cutPanel output{margin-left:auto;font-variant-numeric:tabular-nums}#cutPanel .chk2{margin:4px 0;font-size:12px}
 </style>
 </head>
 <body>
 <div id="startup" role="status" aria-live="polite"><div class="startbox"><h2>Voxel &amp; Layer Line Analyzer</h2><p id="startstatus">3D-Bibliothek wird geladen …</p><p id="startdetail" class="small"></p><div class="row" id="startactions" hidden><button id="startretry">Erneut versuchen</button><button id="startlocal">Three.js lokal laden</button><input id="startfile" type="file" accept=".js,application/javascript,text/javascript"></div><p id="starthelp" class="small" hidden><a href="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" target="_blank" rel="noopener noreferrer" id="startlink">Originalbibliothek Three.js r147 öffnen</a><span id="starttip"></span></p></div></div>
 <header>
-  <div class="title-group"><h1 data-t="title">Voxel &amp; Layer Line Analyzer</h1><span class="ver">v1.2.14 · CT2 · TEST</span>
+  <div class="title-group"><h1 data-t="title">Voxel &amp; Layer Line Analyzer</h1><span class="ver">v1.2.14 · OPTION C TEST</span>
     <span class="baba-credit">Baba-G</span>
     <span id="pageHits" hidden><a href="https://hits.sh/aymuozgu-jpg.github.io/resin-voxel-line-preview/" target="_blank" rel="noopener noreferrer" aria-label="Hits – page views"><img id="pageHitsImg" alt="Hits" referrerpolicy="no-referrer" hidden><span id="pageHitsFallback">Hits —</span></a></span>
   </div>
   <p data-t="subtitle"></p>
   <div class="hc">
-    <label class="sw"><input type="checkbox" id="helpOn" checked><span data-t="helpToggle"></span></label>
-    <select id="lang" aria-label="Sprache · Language · Dil">
+    <label class="sw"><input type="checkbox" id="helpOn" checked><svg class="header-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.3" fill="#0865ef" stroke="#f7faff" stroke-width="1.5"/><path d="M8.5 8.6a3.6 3.6 0 1 1 5.3 3.1c-1.25.77-1.8 1.48-1.8 2.85" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.25" fill="#fff"/></svg><span data-t="helpToggle"></span></label>
+    <label class="header-control"><svg class="header-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><rect x="4.2" y="3.6" width="13.8" height="18.7" rx="6.9" fill="#171b23" stroke="#f2f5fa" stroke-width="1.65"/><path d="M5.05 10.4a6.05 6.05 0 0 1 12.1 0v.8H5.05Z" fill="#ff8700"/><path d="M4.6 11.6h13M11.1 4.5v3.4" fill="none" stroke="#f2f5fa" stroke-width="1.55"/><rect x="9.55" y="7.15" width="3.1" height="5.75" rx="1.55" fill="#171b23" stroke="#f2f5fa" stroke-width="1.3"/><path d="M17.9 1.1l-.5 2.2M21.3 3l-1.7 1.6M23 6.1l-2.2 .6" fill="none" stroke="#ff8700" stroke-width="1.55"/></svg><span data-t="mouseProfile"></span><select id="mouseProfile" aria-label="Mouse navigation"><option value="original" data-t="mouseOriginal"></option><option value="catia">CATIA V5</option><option value="solidworks">SOLIDWORKS</option><option value="fusion">Autodesk Fusion</option><option value="freecad">FreeCAD (CAD)</option></select></label>
+    <label class="header-control"><svg class="header-icon header-globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4.3 5.7Q12 10 19.7 5.7M4.3 18.3Q12 14 19.7 18.3M12 2v20"/></svg><select id="lang" aria-label="Sprache · Language · Dil">
       <option value="de">Deutsch</option><option value="en">English</option><option value="tr">Türkçe</option>
-    </select>
+    </select></label>
   </div>
 </header>
 
@@ -308,13 +308,7 @@ header .title-group .ver{margin-left:0;white-space:nowrap}
       <h3 data-t="faceTitle"></h3>
       <label class="f"><span data-t="faceAngle"></span><input id="faceAngle" type="number" min="1" max="45" step="1" value="1"></label>
       <p class="small" id="faceInfo"></p><p class="small" id="manualInfo"></p></section>
-        <section id="cutPanel" class="hide" aria-labelledby="cutTitle"><h2 id="cutTitle" data-t="cutTitle"></h2>
-          <div class="cutRow"><label for="cutAxis" data-t="cutAxis"></label><select id="cutAxis"><option value="X">X</option><option value="Y">Y</option><option value="Z" selected>Z</option></select><output id="cutValue" for="cutPos"></output></div>
-          <input type="range" id="cutPos" min="0" max="1000" step="1" value="500" aria-label="Section position">
-          <div class="cutRow" id="cutLayerNav"><button type="button" id="cutFirst" data-t="cutFirst"></button><button type="button" id="cutPrev" aria-label="−1">−1</button><button type="button" id="cutNext" aria-label="+1">+1</button><output id="cutLayerNumber"></output></div>
-          <label class="chk2"><input type="checkbox" id="cutFlip"><span data-t="cutFlip"></span></label>
-          <p class="small" data-t="cutHint"></p><p class="small" id="cutIslandInfo" role="status"></p></section>
-        <div class="tool-main"><div class="tool-group"><span class="group-title" data-t="grpView"></span><div class="group-items"><button id="bFit" data-t="bFit"></button><button id="bPlate" class="on" data-t="plate"></button><button id="bSup" aria-pressed="false"></button><button id="bCut" data-t="cutTitle" aria-pressed="false" aria-expanded="false" aria-controls="cutPanel" disabled></button><span class="q" data-q="nav" tabindex="0" role="button" aria-label="?">?</span></div></div><div class="tool-group"><span class="group-title" data-t="grpMark"></span><div class="group-items"><button id="bVis" data-t="bVis"></button><button id="bPref" data-t="bPref"></button><span class="q" data-q="pref" tabindex="0" role="button" aria-label="?">?</span><button id="bErase" data-t="bErase"></button><button id="bClear" data-t="bClear"></button></div></div><div class="tool-group"><span class="group-title" data-t="grpMeasure"></span><div class="group-items"><button id="bMeas" data-t="bMeas"></button><span class="q" data-q="meas" tabindex="0" role="button" aria-label="?">?</span></div></div>
+        <div class="tool-main"><div class="tool-group"><span class="group-title" data-t="grpView"></span><div class="group-items"><button id="bFit" data-t="bFit"></button><button id="bPlate" class="on" data-t="plate"></button><button id="bSup" aria-pressed="false"></button><span class="q" data-q="nav" tabindex="0" role="button" aria-label="?">?</span></div></div><div class="tool-group"><span class="group-title" data-t="grpMark"></span><div class="group-items"><button id="bVis" data-t="bVis"></button><button id="bPref" data-t="bPref"></button><span class="q" data-q="pref" tabindex="0" role="button" aria-label="?">?</span><button id="bErase" data-t="bErase"></button><button id="bClear" data-t="bClear"></button></div></div><div class="tool-group"><span class="group-title" data-t="grpMeasure"></span><div class="group-items"><button id="bMeas" data-t="bMeas"></button><span class="q" data-q="meas" tabindex="0" role="button" aria-label="?">?</span></div></div>
           <div class="tool-group" id="manualGroup"><span class="group-title" data-t="manualTitle"></span><div class="group-items"><button id="manualToggle" data-t="manualTitle" aria-expanded="false" aria-controls="manual" disabled></button><button id="bOrig" data-t="bOrig"></button><button id="manualBest" disabled data-t="manualBest"></button><button id="manualApply" disabled data-t="manualApply"></button><button id="faceTri" disabled data-t="faceTri"></button><button id="faceGroup" disabled data-t="faceGroup"></button><button id="faceCancel" class="hide" data-t="faceCancel"></button></div></div>
         </div>
       </div>
@@ -519,22 +513,11 @@ const PART_I18N={
 let LANG = 'de';
 const fmt = (x, d = 0) => Number(x).toLocaleString(LOC[LANG], {minimumFractionDigits: d, maximumFractionDigits: d});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-for(const [lang,labels] of Object.entries({"de": {"cutTitle": "Schnittdarstellung", "cutAxis": "Schnittebene senkrecht zu", "cutFlip": "Schnittseite umkehren", "cutHint": "Nur Anzeige. Geschlossene STL-Netze erhalten eine gefüllte Schnittfläche. Malen, Messen und Flächenausrichtung beenden den Schnitt.", "cutPos": "Schnittposition"}, "en": {"cutTitle": "Section view", "cutAxis": "Plane perpendicular to", "cutFlip": "Reverse cut side", "cutHint": "Display only. Closed STL meshes receive a filled section. Painting, measuring and face alignment exit section view.", "cutPos": "Section position"}, "tr": {"cutTitle": "Kesit görünümü", "cutAxis": "Kesit düzleminin dik olduğu eksen", "cutFlip": "Kesit tarafını ters çevir", "cutHint": "Yalnızca görünüm. Kapalı STL ağlarında kesit yüzeyi doldurulur. Boyama, ölçüm ve yüzeye hizalama kesit modunu kapatır.", "cutPos": "Kesit konumu"}}))Object.assign(I18N[lang],labels);
-Object.assign(I18N.de,{cutIslandZ:'Inselprüfung nur im Z-Schnitt (Druckschichten).',cutIslandUnknown:'Neue Inseln: {n} · Offene/mehrdeutige Konturen: Prüfung teilweise nicht möglich.',cutIslandCount:'Neue Inseln: {n} · Rot = keine Überlappung mit der vorherigen Schicht (ohne Stützen).'});
-Object.assign(I18N.en,{cutIslandZ:'Island check only in Z sections (print layers).',cutIslandUnknown:'New islands: {n} · Open/ambiguous contours: partial check only.',cutIslandCount:'New islands: {n} · Red = no overlap with preceding layer (without supports).'});
-Object.assign(I18N.tr,{cutIslandZ:'Ada kontrolü yalnızca Z kesitinde (baskı katmanları).',cutIslandUnknown:'Yeni adalar: {n} · Açık/belirsiz kesitler: kısmi kontrol.',cutIslandCount:'Yeni adalar: {n} · Kırmızı = önceki katmanla örtüşme yok (desteksiz).'});
-Object.assign(I18N.de,{cutFirst:'Erste Schicht',cutLayerNumber:'Schicht {n}',cutIslandAllRed:'Vorherige Schicht leer: Schnitt rot. Anzahl wegen mehrdeutiger Konturen nicht sicher.'});
-Object.assign(I18N.en,{cutFirst:'First layer',cutLayerNumber:'Layer {n}',cutIslandAllRed:'Previous layer empty: red section. Count uncertain due to ambiguous contours.'});
-Object.assign(I18N.tr,{cutFirst:'İlk katman',cutLayerNumber:'Katman {n}',cutIslandAllRed:'Önceki katman boş: kırmızı kesit. Belirsiz konturlar nedeniyle sayı kesin değil.'});
-Object.assign(I18N.de,{cutIslandCount:'Inseln: {n} · Rot bis Verbindung zu einem Bereich der ersten Modellschicht.',cutIslandUnknown:'Inseln: {n} · Mehrdeutige Konturen: Prüfung teilweise unsicher.',cutIslandProgress:'Inselverlauf wird geprüft: {n}/{total} Schichten',cutIslandError:'Inselverlauf konnte nicht vollständig berechnet werden.'});
-Object.assign(I18N.en,{cutIslandCount:'Islands: {n} · Red until connected to a region of the first model layer.',cutIslandUnknown:'Islands: {n} · Ambiguous contours: partial uncertainty.',cutIslandProgress:'Tracing islands: {n}/{total} layers',cutIslandError:'Island history could not be calculated completely.'});
-Object.assign(I18N.tr,{cutIslandCount:'Adalar: {n} · İlk model katmanındaki bir bölgeye bağlanana kadar kırmızı.',cutIslandUnknown:'Adalar: {n} · Belirsiz konturlar: kısmi kontrol.',cutIslandProgress:'Ada geçmişi inceleniyor: {n}/{total} katman',cutIslandError:'Ada geçmişi tamamen hesaplanamadı.'});
 function t(k, a = {}) { const s = I18N[LANG][k] ?? I18N.de[k] ?? k; return s.replace(/\{(\w+)\}/g, (_, n) => a[n] ?? ''); }
 // Texte, die bei Sprachwechsel neu erzeugt werden
 const dyn = new Map();
 const CT2_ICONS={"bMeas": "<path d=\"M2 25H9V18H16V11H23V4H30\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"3\" /><path d=\"M9 2v8M16 2v8M9 6H16\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"9,6 13,4 13,8\" fill=\"#e6ac20\" stroke=\"#e6ac20\" stroke-width=\"0.4\"/><polygon points=\"16,6 12,4 12,8\" fill=\"#e6ac20\" stroke=\"#e6ac20\" stroke-width=\"0.4\"/><path d=\"M9 10V18M16 10V11\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>", "bVis": "<polygon points=\"4,9 16,4 28,9 16,14\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"4,9 16,14 16,27 4,22\" fill=\"#3689f5\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"16,14 28,9 28,22 16,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M4 9L16 27M16 14L28 22M4 22L16 14M16 4L28 9\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.85\" /><g transform=\"translate(23 1)\"><polygon points=\"0,11 7,1 10,3 4,13\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"0,11 4,13 3,17 -3,19 -1,14\" fill=\"#3689f5\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g>", "bPref": "<g transform=\"translate(0 0)\"><polygon points=\"3,23 20,18 30,23 13,29\" fill=\"var(--plate)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,23 13,29 13,31 3,25\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,29 30,23 30,25 13,31\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M7 22L17 27M12 20.5L22 25.5M17 19L27 24M8 26L25 20.5\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.75\" /></g><path d=\"M7 15V26M16 18V29M25 14V25\" stroke=\"#24b978\" fill=\"none\" stroke-width=\"2.1\" /><path d=\"M5 26H9M14 29H18M23 25H27\" stroke=\"#24b978\" fill=\"none\" stroke-width=\"1.5\" /><circle cx=\"7\" cy=\"15\" r=\"1.8\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.6\" /><circle cx=\"16\" cy=\"18\" r=\"1.8\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.6\" /><circle cx=\"25\" cy=\"14\" r=\"1.8\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.6\" /><polygon points=\"3,9 19,4 29,9 13,15\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,9 13,15 13,19 3,13\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,15 29,9 29,13 13,19\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/>", "bErase": "<polygon points=\"3,5 15,5 3,16\" fill=\"#3689f5\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 15,16 3,16\" fill=\"#3689f5\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 28,5 15,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,5 28,16 15,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"3,16 15,16 3,27\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 15,27 3,27\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 28,16 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,16 28,27 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><g transform=\"translate(15 11)\"><polygon points=\"0,6 8,-3 14,3 6,12\" fill=\"#e898b0\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"0,6 5,0 11,6 6,12\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g>", "tBrush": "<polygon points=\"3,5 15,5 3,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 15,16 3,16\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 28,5 15,16\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,5 28,16 15,16\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"3,16 15,16 3,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 15,27 3,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 28,16 15,27\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,16 28,27 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><circle cx=\"17\" cy=\"15\" r=\"9\" fill=\"none\" stroke=\"#e6ac20\" stroke-width=\"1.7\" stroke-dasharray=\"3 2\"/><g transform=\"translate(22 2)\"><polygon points=\"0,11 7,1 10,3 4,13\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"0,11 4,13 3,17 -3,19 -1,14\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g>", "tFill": "<polygon points=\"3,5 15,5 3,16\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 15,16 3,16\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 28,5 15,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,5 28,16 15,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"3,16 15,16 3,27\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 15,27 3,27\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 28,16 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,16 28,27 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"19,17 28,24 23.4,24.5 21.6,29\" fill=\"var(--fg)\" stroke=\"var(--bgIcon)\" stroke-width=\"1.15\"/>", "refSeed": "<path d=\"M2 26L10 24\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"4\" /><path d=\"M10 24L18 19\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"4\" /><path d=\"M18 19L24 12\" stroke=\"var(--mesh)\" fill=\"none\" stroke-width=\"4\" /><path d=\"M24 12L28 3\" stroke=\"var(--mesh)\" fill=\"none\" stroke-width=\"4\" /><path d=\"M6 24L4 15\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"1,18 4,14 7,17\" fill=\"#e6ac20\" stroke=\"#e6ac20\" stroke-width=\"0.7\"/><path d=\"M14 21L9 12\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"6,15 8,11 12,13\" fill=\"#12b8d5\" stroke=\"#12b8d5\" stroke-width=\"0.7\"/><path d=\"M21 16L13 9\" stroke=\"var(--mesh)\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"12,13 12,8 17,9\" fill=\"var(--mesh)\" stroke=\"var(--mesh)\" stroke-width=\"0.7\"/><path d=\"M4 14Q10 3 19 6\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/>", "refEdge": "<path d=\"M2 26L10 24\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"4\" /><path d=\"M10 24L18 19\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"4\" /><path d=\"M18 19L24 12\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"4\" /><path d=\"M24 12L28 3\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"4\" /><path d=\"M6 24L4 15\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"1,18 4,14 7,17\" fill=\"#12b8d5\" stroke=\"#12b8d5\" stroke-width=\"0.7\"/><path d=\"M14 21L9 12\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"6,15 8,11 12,13\" fill=\"#12b8d5\" stroke=\"#12b8d5\" stroke-width=\"0.7\"/><path d=\"M21 16L13 9\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"1.6\" /><polygon points=\"12,13 12,8 17,9\" fill=\"#12b8d5\" stroke=\"#12b8d5\" stroke-width=\"0.7\"/><path d=\"M5 15Q6 10 10 12M10 12Q12 7 15 9\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/>", "bUndo": "<path d=\"M7 9A11 11 0 1 1 6 23\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"2.4\" /><polygon points=\"2,6 3,14 10,11\" fill=\"#12b8d5\" stroke=\"#12b8d5\" stroke-width=\"0.7\"/>", "bClear": "<polygon points=\"3,5 15,5 3,16\" fill=\"#3689f5\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 15,16 3,16\" fill=\"#3689f5\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,5 28,5 15,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,5 28,16 15,16\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"3,16 15,16 3,27\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 15,27 3,27\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"15,16 28,16 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><polygon points=\"28,16 28,27 15,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"0.85\"/><circle cx=\"24\" cy=\"24\" r=\"7\" fill=\"var(--bgIcon)\" stroke=\"#ef5458\" stroke-width=\"1.6\" /><path d=\"M20 20l8 8m0 -8 -8 8\" stroke=\"#ef5458\" fill=\"none\" stroke-width=\"2.5\" />", "bSup": "<g transform=\"translate(0 0)\"><polygon points=\"3,23 20,18 30,23 13,29\" fill=\"var(--plate)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,23 13,29 13,31 3,25\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,29 30,23 30,25 13,31\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M7 22L17 27M12 20.5L22 25.5M17 19L27 24M8 26L25 20.5\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.75\" /></g><path d=\"M7 15V26M16 18V29M25 14V25\" stroke=\"#24b978\" fill=\"none\" stroke-width=\"2.1\" /><path d=\"M5 26H9M14 29H18M23 25H27\" stroke=\"#24b978\" fill=\"none\" stroke-width=\"1.5\" /><circle cx=\"7\" cy=\"15\" r=\"1.8\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.6\" /><circle cx=\"16\" cy=\"18\" r=\"1.8\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.6\" /><circle cx=\"25\" cy=\"14\" r=\"1.8\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.6\" /><polygon points=\"3,9 19,4 29,9 13,15\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,9 13,15 13,19 3,13\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,15 29,9 29,13 13,19\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/>", "bOrig": "<g transform=\"translate(6 7) scale(.7)\"><polygon points=\"4,9 16,4 28,9 16,14\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"4,9 16,14 16,27 4,22\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"16,14 28,9 28,22 16,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g><path d=\"M7 9A11 11 0 1 1 6 23\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"2.4\" /><polygon points=\"2,6 3,14 10,11\" fill=\"#12b8d5\" stroke=\"#12b8d5\" stroke-width=\"0.7\"/>", "bPlate": "<g transform=\"translate(0 -14) scale(1 1.4)\"><g transform=\"translate(0 0)\"><polygon points=\"3,23 20,18 30,23 13,29\" fill=\"var(--plate)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,23 13,29 13,31 3,25\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,29 30,23 30,25 13,31\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M7 22L17 27M12 20.5L22 25.5M17 19L27 24M8 26L25 20.5\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.75\" /></g></g>", "bFit": "<path d=\"M3 11V3H11M21 3H29V11M29 21V29H21M11 29H3V21\" stroke=\"#12b8d5\" fill=\"none\" stroke-width=\"2.3\" /><g transform=\"translate(8 7) scale(.52)\"><polygon points=\"4,9 16,4 28,9 16,14\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"4,9 16,14 16,27 4,22\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"16,14 28,9 28,22 16,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g>", "axesOn": "<path d=\"M15 17V3\" stroke=\"#3689f5\" fill=\"none\" stroke-width=\"2\" /><polygon points=\"11,7 15,2 19,7\" fill=\"#3689f5\" stroke=\"#3689f5\" stroke-width=\"0.7\"/><path d=\"M15 17L29 23\" stroke=\"#ef5458\" fill=\"none\" stroke-width=\"2\" /><polygon points=\"24,18 30,23 23,25\" fill=\"#ef5458\" stroke=\"#ef5458\" stroke-width=\"0.7\"/><path d=\"M15 17L3 25\" stroke=\"#24b978\" fill=\"none\" stroke-width=\"2\" /><polygon points=\"3,19 2,26 9,25\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"0.7\"/><circle cx=\"15\" cy=\"17\" r=\"1.8\" fill=\"var(--fg)\" stroke=\"var(--fg)\" stroke-width=\"1.6\" />", "manualBest": "<g transform=\"translate(0 0)\"><polygon points=\"3,23 20,18 30,23 13,29\" fill=\"var(--plate)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,23 13,29 13,31 3,25\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,29 30,23 30,25 13,31\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M7 22L17 27M12 20.5L22 25.5M17 19L27 24M8 26L25 20.5\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.75\" /></g><g transform=\"translate(8 0) scale(.65)\"><polygon points=\"4,9 16,4 28,9 16,14\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"4,9 16,14 16,27 4,22\" fill=\"#24b978\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"16,14 28,9 28,22 16,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g><path d=\"M20 10l3.5 3.5 6-7\" stroke=\"#24b978\" fill=\"none\" stroke-width=\"2.8\" />", "manualApply": "<g transform=\"translate(0 0) scale(.58)\"><polygon points=\"4,9 16,4 28,9 16,14\" fill=\"var(--meshLight)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"4,9 16,14 16,27 4,22\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"16,14 28,9 28,22 16,27\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g><g transform=\"translate(10 5) scale(.72)\"><polygon points=\"5,27 10,27 10,19 5,19\" fill=\"#ef5458\" stroke=\"#ef5458\" stroke-width=\"1.15\"/><polygon points=\"14,27 19,27 19,13 14,13\" fill=\"#e6ac20\" stroke=\"#e6ac20\" stroke-width=\"1.15\"/><polygon points=\"23,27 28,27 28,6 23,6\" fill=\"#24b978\" stroke=\"#24b978\" stroke-width=\"1.15\"/></g>", "faceTri": "<g transform=\"translate(0 0)\"><polygon points=\"3,23 20,18 30,23 13,29\" fill=\"var(--plate)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,23 13,29 13,31 3,25\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,29 30,23 30,25 13,31\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M7 22L17 27M12 20.5L22 25.5M17 19L27 24M8 26L25 20.5\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.75\" /></g><g transform=\"translate(0 -2) scale(.77)\"><polygon points=\"5,18 10,3 25,16\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/></g><path d=\"M25 7v10\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"2\" /><polygon points=\"21.9,14.2 25,18.5 28.1,14.2\" fill=\"#e6ac20\" stroke=\"#e6ac20\" stroke-width=\"0.7\"/>", "faceGroup": "<g transform=\"translate(0 0)\"><polygon points=\"3,23 20,18 30,23 13,29\" fill=\"var(--plate)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"3,23 13,29 13,31 3,25\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><polygon points=\"13,29 30,23 30,25 13,31\" fill=\"var(--mesh)\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M7 22L17 27M12 20.5L22 25.5M17 19L27 24M8 26L25 20.5\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"0.75\" /></g><g transform=\"translate(0 -1) scale(.73)\"><polygon points=\"4,18 8,4 24,3 29,17\" fill=\"#9b74ed\" stroke=\"var(--edge)\" stroke-width=\"1.15\"/><path d=\"M8 4L17 11 4 18M17 11L24 3M17 11L29 17\" stroke=\"var(--edge)\" fill=\"none\" stroke-width=\"1.3\" /></g><path d=\"M25 7v10\" stroke=\"#e6ac20\" fill=\"none\" stroke-width=\"2\" /><polygon points=\"21.9,14.2 25,18.5 28.1,14.2\" fill=\"#e6ac20\" stroke=\"#e6ac20\" stroke-width=\"0.7\"/>", "faceCancel": "<path d=\"M3 11V3H11M21 3H29V11M29 21V29H21M11 29H3V21\" stroke=\"var(--mesh)\" fill=\"none\" stroke-width=\"2.3\" /><path d=\"M12 12l8 8m0 -8 -8 8\" stroke=\"#ef5458\" fill=\"none\" stroke-width=\"2.5\" />"};
 CT2_ICONS.manualToggle='<g transform="translate(6 6) scale(.65)"><polygon points="4,9 16,4 28,9 16,14" fill="var(--meshLight)" stroke="var(--edge)"/><polygon points="4,9 16,14 16,27 4,22" fill="var(--mesh)" stroke="var(--edge)"/><polygon points="16,14 28,9 28,22 16,27" fill="var(--mesh)" stroke="var(--edge)"/></g><path d="M4 13A12 12 0 0 1 25 6M28 19A12 12 0 0 1 7 26" stroke="#12b8d5" stroke-width="2.3"/><path d="M25 2v5h-5M7 30v-5h5" stroke="#12b8d5" stroke-width="2.3"/>';
-CT2_ICONS.bCut='<path d="M4 10L15 5L27 11V23L16 28L4 22Z" fill="var(--mesh)" stroke="var(--edge)"/><path d="M4 10L16 16L27 11L15 5Z" fill="var(--meshLight)" stroke="var(--edge)"/><path d="M12 7L23 13V25L12 19Z" fill="#e6ac20" fill-opacity=".85" stroke="#ffe08a"/><path d="M12 7V19L23 25" stroke="#fff0c1" stroke-width="1.3"/>';
 function ct2Svg(id){return `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CT2_ICONS[id]}</svg>`;}
 function writeLabel(el,label,html=false){
   if(el.tagName==='BUTTON' && Object.hasOwn(CT2_ICONS,el.id)){
@@ -851,7 +834,7 @@ function focusedCenter(){return partFocus&&mesh?partFocus.geometry.boundingBox.g
 function fitPart(){if(!partFocus)return;const b=partFocus.geometry.boundingBox,c=focusedCenter(),[right,up,forward]=axes();let w=0,h=0;for(let k=0;k<8;k++){const v=new V3(k&1?b.max.x:b.min.x,k&2?b.max.y:b.min.y,k&4?b.max.z:b.min.z).applyMatrix4(mesh.matrixWorld).sub(c);w=Math.max(w,Math.abs(v.dot(right)));h=Math.max(h,Math.abs(v.dot(up)));}NAV.h=Math.max(.02,1.3*h,1.3*w*cvH()/cvW());NAV.D=Math.max(2000,modelRadius()*20);cam.position.copy(c).addScaledVector(forward,-NAV.D);cam.updateMatrixWorld(true);NAV.lastPivot=c.clone();applyProj();}
 function clearPartFocus(fit=true){if(!S.bodies||S.bodies.selected<0)return;S.bodies.selected=-1;renderParts();refreshPartVisuals();if(fit)fitCam();}
 function selectPart(id){const B=S.bodies;if(!B||B.parts.length<2||!B.parts[id]||S.partsChanging||S.busy)return;if(B.selected===id){clearPartFocus();return;}if(S.brush!=='off'||S.faceMode)setBrush('off');clearHover();B.selected=id;renderParts();refreshPartVisuals();fitPart();}
-function selectPartAt(e){if(CUT.on)return;if(!mesh||!S.bodies||S.bodies.parts.length<2)return;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,cam);const hit=partFocus?(ray.intersectObject(partFocus,false)[0]||ray.intersectObject(partContext,false)[0]):ray.intersectObject(mesh,false)[0];if(hit){$('#modelFold').open=true;$('#partsFold').open=true;const id=partFocus?S.bodies.partOf[Math.floor(hit.object.geometry.index.getX(hit.faceIndex*3)/3)]:partIndex(hit.faceIndex);selectPart(id);}else if(partFocus)clearPartFocus();}
+function selectPartAt(e){if(!mesh||!S.bodies||S.bodies.parts.length<2)return;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,cam);const hit=partFocus?(ray.intersectObject(partFocus,false)[0]||ray.intersectObject(partContext,false)[0]):ray.intersectObject(mesh,false)[0];if(hit){$('#modelFold').open=true;$('#partsFold').open=true;const id=partFocus?S.bodies.partOf[Math.floor(hit.object.geometry.index.getX(hit.faceIndex*3)/3)]:partIndex(hit.faceIndex);selectPart(id);}else if(partFocus)clearPartFocus();}
 $('#partsFocusClear').onclick=()=>clearPartFocus();
 $('#partsFold').addEventListener('toggle',()=>{if(!$('#partsFold').open)clearPartFocus();});
 $('#modelFold').addEventListener('toggle',()=>{if(!$('#modelFold').open)clearPartFocus();});
@@ -1181,8 +1164,7 @@ function detail(c) {
 
 /* ---------- 3D-Ansicht ---------- */
 const view = $('#view');
-const renderer = new THREE.WebGLRenderer({antialias: true, stencil: true});
-renderer.localClippingEnabled = true;
+const renderer = new THREE.WebGLRenderer({antialias: true});
 renderer.setPixelRatio(Math.min(2, devicePixelRatio));
 view.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1c1f25);
@@ -1193,145 +1175,6 @@ const sun2 = new THREE.DirectionalLight(0xffffff, 0.25); sun2.position.set(-1, 1
 const env = new THREE.Group(); scene.add(env);
 let mesh = null, supObj = null, xyObj = null, zlObj = null;
 let needs = true; const redraw = () => { needs = true; };
-/* Display-only section. Retain the original shaded mesh and all source data.
-   A separate stencil parity pass fills the cut without CPU remeshing. */
-const CUT={on:false,planes:[new THREE.Plane(new THREE.Vector3(0,0,-1),0)],axis:new THREE.Vector3(0,0,1),box:null};
-const cutStencilScene=new THREE.Scene(),cutFillScene=new THREE.Scene();
-const cutStencilMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,colorWrite:false,depthWrite:false,depthTest:false,clippingPlanes:CUT.planes,stencilWrite:true,stencilWriteMask:0xff,stencilFunc:THREE.AlwaysStencilFunc,stencilRef:0,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.InvertStencilOp});
-const cutStencilMesh=new THREE.Mesh(undefined,cutStencilMat);cutStencilMesh.geometry.dispose();cutStencilMesh.matrixAutoUpdate=false;cutStencilMesh.frustumCulled=false;cutStencilScene.add(cutStencilMesh);
-/* Continuous 45 degree hatch in physical plane coordinates (no texture seams). */
-const cutHatchAxis={value:2};
-function cutHatchMaterial(red=false,overlay=red){
-  const mat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,toneMapped:false,stencilWrite:true,stencilWriteMask:0xff,stencilFunc:THREE.NotEqualStencilFunc,stencilRef:0,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.KeepStencilOp,depthTest:true,depthWrite:!overlay,polygonOffset:true,polygonOffsetFactor:overlay?-2:-1,polygonOffsetUnits:overlay?-2:-1});
-  mat.onBeforeCompile=s=>{s.uniforms.cutAxisIndex=cutHatchAxis;s.vertexShader='varying vec3 vCutWorld;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvCutWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    s.fragmentShader='uniform int cutAxisIndex;\nvarying vec3 vCutWorld;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      vec2 p=cutAxisIndex==0?vCutWorld.yz:(cutAxisIndex==1?vCutWorld.xz:vCutWorld.xy);
-      float h=(p.x-p.y)*0.70710678118/0.85;
-      float d=abs(fract(h+0.5)-0.5);
-      float aa=max(fwidth(h),0.00001);
-      float ink=1.0-smoothstep(max(0.0,0.043-aa*0.5),0.043+aa*0.5,d);
-      diffuseColor.rgb=mix(vec3(1.0),${red?'vec3(0.72,0.0,0.0)':'vec3(0.0)'},ink);`);
-  };mat.customProgramCacheKey=()=>red?'cut-hatch-red-v2':'cut-hatch-black-v2';return mat;
-}
-const cutFillMat=cutHatchMaterial();
-const cutFill=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cutFillMat);cutFill.frustumCulled=false;cutFillScene.add(cutFill);
-const cutOverlayScene=new THREE.Scene(),cutRedMat=cutHatchMaterial(true);
-const cutLineMats=[0x000000,0xd00000].map(color=>{const m=new THREE.LineBasicMaterial({color,toneMapped:false,depthTest:true,depthWrite:false});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\ngl_Position.z-=0.0000006*gl_Position.w;');};m.customProgramCacheKey=()=> 'cut-outline-depth-v1';return m;});
-let cutOutlineKey='',cutOverlayObjects=[];
-function disposeCutOutline(){for(const o of cutOverlayObjects){cutOverlayScene.remove(o);o.geometry.dispose();}cutOverlayObjects=[];cutOutlineKey='';}
-/* Cut triangles in world coordinates, projecting only intersected triangles. */
-function cutSegments(target,axis,z,active=null){
-  const g=target.geometry,p=g.attributes.position.array,ix=g.index?.array,m=target.matrixWorld.elements,uv=axis===0?[1,2]:axis===1?[0,2]:[0,1],n=ix?ix.length:p.length/3,segments=[];
-  const coord=(i,a)=>m[a]*p[i]+m[a+4]*p[i+1]+m[a+8]*p[i+2]+m[a+12];
-  for(let k=0;k<(active?active.length:n/3);k++){const j=active?active[k]*3:k*3,a=(ix?ix[j]:j)*3,b=(ix?ix[j+1]:j+1)*3,c=(ix?ix[j+2]:j+2)*3,da=coord(a,axis)-z,db=coord(b,axis)-z,dc=coord(c,axis)-z;
-    if((da>0)===(db>0)&&(db>0)===(dc>0))continue;
-    const q=[];function edge(i,k,di,dk){if((di>0)===(dk>0))return;const t=di/(di-dk);q.push([coord(i,uv[0])*(1-t)+coord(k,uv[0])*t,coord(i,uv[1])*(1-t)+coord(k,uv[1])*t]);}
-    edge(a,b,da,db);edge(b,c,db,dc);edge(c,a,dc,da);if(q.length===2&&Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])>1e-8)segments.push(q);
-  }return segments;
-}
-function cutBBox(p){let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;for(const v of p){a=Math.min(a,v[0]);b=Math.min(b,v[1]);c=Math.max(c,v[0]);d=Math.max(d,v[1]);}return [a,b,c,d];}
-function cutBoxHits(a,b){return a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3];}
-function cutInside(p,l){let inside=false;for(let i=0,j=l.length-1;i<l.length;j=i++){const a=l[i],b=l[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
-function cutArea(l){let a=0;for(let i=0,j=l.length-1;i<l.length;j=i++)a+=l[j][0]*l[i][1]-l[i][0]*l[j][1];return Math.abs(a/2);}
-/* Weld section endpoints and trace closed contours. Ambiguous/open contours do not get island claims. */
-function cutRegions(segments){
-  const eps=0.000005,nodes=[],bins=new Map(),edges=[],seen=new Set(),bad=[];
-  function node(p){const x=Math.floor(p[0]/eps),y=Math.floor(p[1]/eps);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const id of bins.get((x+dx)+','+(y+dy))||[]){const q=nodes[id].p;if(Math.hypot(p[0]-q[0],p[1]-q[1])<=eps)return id;}const id=nodes.length,key=x+','+y;nodes.push({p,e:[]});if(!bins.has(key))bins.set(key,[]);bins.get(key).push(id);return id;}
-  for(const [p,q] of segments){const a=node(p),b=node(q);if(a===b)continue;const k=Math.min(a,b)+','+Math.max(a,b);if(seen.has(k))continue;seen.add(k);const i=edges.length;edges.push([a,b]);nodes[a].e.push(i);nodes[b].e.push(i);}
-  const visited=new Uint8Array(nodes.length),used=new Uint8Array(edges.length),loops=[];
-  // Validate connected contour components separately, never discard an unrelated closed loop.
-  for(let i=0;i<nodes.length;i++){if(visited[i])continue;const stack=[i],ids=[],es=[];visited[i]=1;let ok=true;
-    while(stack.length){const v=stack.pop();ids.push(v);if(nodes[v].e.length!==2)ok=false;for(const e of nodes[v].e){if(!used[e]){used[e]=1;es.push(e);}const ab=edges[e],w=ab[0]===v?ab[1]:ab[0];if(!visited[w]){visited[w]=1;stack.push(w);}}}
-    let p=[];if(ok){let v=i,last=-1;do{p.push(nodes[v].p);const e=nodes[v].e.find(e=>e!==last),ab=edges[e];v=ab[0]===v?ab[1]:ab[0];last=e;}while(v!==i&&p.length<=ids.length);ok=v===i&&p.length===ids.length&&p.length>=3&&cutArea(p)>1e-10;}
-    if(ok)loops.push({p,box:cutBBox(p),area:cutArea(p),parent:null,depth:0});else bad.push({box:cutBBox(ids.map(v=>nodes[v].p)),segments:es.map(e=>edges[e].map(v=>nodes[v].p))});
-  }
-  loops.sort((a,b)=>b.area-a.area);for(let i=0;i<loops.length;i++){const l=loops[i];for(let j=i-1;j>=0;j--){const a=loops[j];if(a.area>l.area&&a.box[0]<=l.box[0]&&a.box[1]<=l.box[1]&&a.box[2]>=l.box[2]&&a.box[3]>=l.box[3]&&cutInside(l.p[0],a.p)){l.parent=a;l.depth=a.depth+1;break;}}}
-  const regions=loops.filter(l=>l.depth%2===0).map(l=>({outer:l,holes:loops.filter(h=>h.parent===l&&h.depth%2===1),red:false,uncertain:bad.some(b=>cutBoxHits(b.box,l.box))}));return {valid:bad.length===0,regions,bad};
-}
-function cutContains(r,p){return cutInside(p,r.outer.p)&&!r.holes.some(h=>cutInside(p,h.p));}
-function cutEdgesMeet(a,b,c,d){
-  if(!cutBoxHits(cutBBox([a,b]),cutBBox([c,d])))return false;
-  const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
-  const x=cross(a,b,c),y=cross(a,b,d),u=cross(c,d,a),v=cross(c,d,b);return x*y<=0&&u*v<=0;
-}
-/* Boundary contact is conservatively considered connected. Holes are not solid material. */
-function cutRegionOverlap(a,b){if(!cutBoxHits(a.outer.box,b.outer.box))return false;
-  if(a.outer.p.some(p=>cutContains(b,p))||b.outer.p.some(p=>cutContains(a,p)))return true;
-  for(const x of [a.outer,...a.holes])for(const y of [b.outer,...b.holes]){if(!cutBoxHits(x.box,y.box))continue;for(let i=0;i<x.p.length;i++)for(let j=0;j<y.p.length;j++)if(cutEdgesMeet(x.p[i],x.p[(i+1)%x.p.length],y.p[j],y.p[(j+1)%y.p.length]))return true;}return false;
-}
-/* 0 = connected to reference, 1 = persistent island, 2 = uncertain. */
-function cutAdvance(current,previous,base,grounded){
-  const first=!base.seeded&&current.regions.length>0;
-  for(const r of current.regions){
-    const hits=previous.regions.filter(p=>cutRegionOverlap(r,p));
-    const uncertain=r.uncertain||previous.bad.some(b=>cutBoxHits(b.box,r.outer.box))||hits.some(p=>p.state===2);
-    r.state=grounded||first||hits.some(p=>p.state===0)?0:uncertain?2:1;
-    r.red=r.state===1;
-  }
-  if(first)base.seeded=true;
-  return current;
-}
-/* Indexed layer sweep: visit only triangles intersecting each layer. Store compact
-   per-layer contour states, not all polygons. Cancel when model/pose/layer changes. */
-let cutHistory=null,cutHistorySerial=0;
-function cutHistoryKey(target,lh){return [target.id,target.geometry.id,lh,...target.matrixWorld.elements].join('|');}
-function cutCreateHistory(target,lh,lo,hi){
-  const first=Math.max(0,Math.ceil(lo/lh-.5)),last=Math.floor(hi/lh-.5),n=Math.max(0,last-first+1);
-  if(n>200000)return {error:true,key:cutHistoryKey(target,lh),first,last,done:first-1};
-  const g=target.geometry,p=g.attributes.position.array,ix=g.index?.array,m=target.matrixWorld.elements.slice(),nt=(ix?ix.length:p.length/3)/3;
-  return {key:cutHistoryKey(target,lh),target,lh,first,last,done:first-1,indexed:0,nt,p,ix,m,heads:new Int32Array(n).fill(-1),next:new Int32Array(nt),ends:new Int32Array(nt),active:[],records:[],previous:{regions:[],bad:[]},base:{seeded:false},wanted:first-1,running:false,error:false};
-}
-function cutIndexChunk(h,limit){const {p,ix,m,lh,first,last}=h;const z=i=>m[2]*p[i]+m[6]*p[i+1]+m[10]*p[i+2]+m[14];
-  for(;h.indexed<limit;h.indexed++){const j=h.indexed*3,a=z((ix?ix[j]:j)*3),b=z((ix?ix[j+1]:j+1)*3),c=z((ix?ix[j+2]:j+2)*3),start=Math.max(first,Math.ceil(Math.min(a,b,c)/lh-.5)),end=Math.min(last,Math.ceil(Math.max(a,b,c)/lh-.5)-1);if(start>end)continue;const k=start-first;h.next[h.indexed]=h.heads[k];h.heads[k]=h.indexed;h.ends[h.indexed]=end;}}
-function cutHistoryLayer(h){const k=h.done+1,active=h.active;let w=0;for(let i=0;i<active.length;i++)if(h.ends[active[i]]>=k)active[w++]=active[i];active.length=w;for(let i=h.heads[k-h.first];i!==-1;i=h.next[i])active.push(i);
-  // Use same order as direct slicing so contour matching is stable even for equal areas.
-  active.sort((a,b)=>a-b);
-  const r=cutRegions(cutSegments(h.target,2,(k+.5)*h.lh,active));cutAdvance(r,h.previous,h.base,k===0);h.records[k-h.first]={states:Uint8Array.from(r.regions.map(r=>r.state)),valid:r.valid};h.previous=r;h.done=k;
-}
-function cutRunHistory(h){if(h.running||h.error||h.done>=h.wanted)return;h.running=true;const serial=cutHistorySerial;
-  function tick(){if(serial!==cutHistorySerial||h!==cutHistory)return;if(!CUT.on||!mesh||h.key!==cutHistoryKey(mesh,h.lh)){h.running=false;return;}
-    try{const stop=performance.now()+12;while(h.indexed<h.nt&&performance.now()<stop)cutIndexChunk(h,Math.min(h.nt,h.indexed+50000));while(h.indexed===h.nt&&h.done<h.wanted&&performance.now()<stop)cutHistoryLayer(h);
-      if(h.done<h.wanted){if(cutHatchAxis.value===2)$('#cutIslandInfo').textContent=t('cutIslandProgress',{n:Math.max(0,h.done-h.first+1),total:h.wanted-h.first+1});setTimeout(tick,0);}else{h.running=false;redraw();}
-    }catch(e){h.running=false;h.error=true;console.warn('Island scan:',e);redraw();}}
-  setTimeout(tick,0);
-}
-function cutGetHistory(lh,k){const key=cutHistoryKey(mesh,lh);if(!cutHistory||cutHistory.key!==key){cutHistorySerial++;const p=S.curPl;cutHistory=cutCreateHistory(mesh,lh,p.lift,p.lift+p.H);}const h=cutHistory;if(h.error||k<h.first||k>h.last)return h;h.wanted=Math.max(k,h.done);cutRunHistory(h);return h;}
-function cutStopHistory(){cutHistorySerial++;if(cutHistory)cutHistory.running=false;}
-function cutWorld(p,a,z){return a===0?[z,p[0],p[1]]:a===1?[p[0],z,p[1]]:[p[0],p[1],z];}
-function cutAddLines(pts,red){if(!pts.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));const o=new THREE.LineSegments(g,cutLineMats[red?1:0]);o.frustumCulled=false;o.renderOrder=2;cutOverlayScene.add(o);cutOverlayObjects.push(o);}
-function buildCutOutline(){const target=partFocus||mesh;if(!CUT.on||!CUT.box||!target?.geometry?.attributes?.position){disposeCutOutline();return;}
-  const axis=cutHatchAxis.value,z=CUT.coord,lh=readP().lh/1000,sign=CUT.planes[0].normal.toArray()[axis],k=Math.round(z/lh-.5),isLayer=axis===2&&Math.abs(z-(k+.5)*lh)<1e-7;
-  const h=isLayer?cutGetHistory(lh,k):null,record=h&&!h.error?h.records?.[k-h.first]:null;
-  const key=[target.id,target.geometry.id,mesh.id,...target.matrixWorld.elements,...mesh.matrixWorld.elements,axis,z,lh,sign,record?'ready':h?.error?'error':'pending'].join('|');if(key===cutOutlineKey)return;disposeCutOutline();cutOutlineKey=key;
-  const seg=cutSegments(target,axis,z),current=cutRegions(seg);let count=0,verified=current.valid;
-  CUT.pending=!!(h&&!h.error&&!record&&k>=h.first&&k<=h.last);CUT.historyError=!!h?.error;
-  if(record){const full=target===mesh?current:cutRegions(cutSegments(mesh,axis,z));
-    if(full.regions.length!==record.states.length){verified=false;}else{
-      full.regions.forEach((r,i)=>{r.state=record.states[i];r.red=r.state===1;});
-      if(target!==mesh)for(const r of current.regions){const hits=full.regions.filter(p=>cutRegionOverlap(r,p));r.state=hits.some(p=>p.state===0)?0:hits.length&&hits.every(p=>p.state===1)?1:2;r.red=r.state===1;}
-      count=current.regions.filter(r=>r.red).length;verified=verified&&record.valid&&!current.regions.some(r=>r.state===2);
-    }
-  }
-  cutFill.material=cutFillMat;
-  const lines=[[],[]],redTris=[],lineZ=z-sign*0.003;
-  for(const r of current.regions){const list=lines[r.red?1:0];for(const l of [r.outer,...r.holes])for(let i=0;i<l.p.length;i++)list.push(...cutWorld(l.p[i],axis,lineZ),...cutWorld(l.p[(i+1)%l.p.length],axis,lineZ));
-    if(r.red){const toV=l=>l.p.map(p=>new THREE.Vector2(...p)),outer=toV(r.outer),holes=r.holes.map(toV),all=outer.concat(...holes),tris=THREE.ShapeUtils.triangulateShape(outer,holes);for(const tri of tris)for(const i of tri)redTris.push(...cutWorld([all[i].x,all[i].y],axis,z));}}
-  for(const b of current.bad)for(const [p,q] of b.segments)lines[0].push(...cutWorld(p,axis,lineZ),...cutWorld(q,axis,lineZ));
-  if(redTris.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(redTris,3));const o=new THREE.Mesh(g,cutRedMat);o.frustumCulled=false;o.renderOrder=1;cutOverlayScene.add(o);cutOverlayObjects.push(o);}
-  cutAddLines(lines[0],false);cutAddLines(lines[1],true);CUT.islands=count;CUT.verified=verified;
-}
-function cutBounds(){if(!mesh||!S.curPl)return null;if(partFocus)return partFocus.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld);const p=S.curPl;return new THREE.Box3(new THREE.Vector3(-p.w/2,-p.l/2,p.lift),new THREE.Vector3(p.w/2,p.l/2,p.lift+p.H));}
-function updateCutPlane(){const b=cutBounds();if(!b)return false;CUT.box=b;const a=$('#cutAxis').value.toLowerCase(),slider=$('#cutPos'),lo=b.min[a],hi=b.max[a],margin=Math.max(1e-5,(hi-lo)*1e-6),lh=readP().lh/1000,sign=$('#cutFlip').checked?1:-1;
-  let first=0,n=0,max=1000;const f=Number(slider.value)/Math.max(1,Number(slider.max));if(a==='z'){first=Math.max(0,Math.ceil(lo/lh-.5));n=Math.max(0,Math.floor(hi/lh-.5)-first+1);max=Math.min(10000000,n+1);}
-  if(Number(slider.max)!==max){slider.max=String(max);slider.value=String(Math.round(f*max));}const k=Number(slider.value),coord=k===0?lo-margin:k===max?hi+margin:a==='z'&&n+1===max?(first+k-.5)*lh:lo+(hi-lo)*k/max;
-  $('#cutLayerNav').classList.toggle('hide',a!=='z');$('#cutLayerNumber').textContent=a==='z'&&k>0&&k<max?t('cutLayerNumber',{n:first+k}):'';$('#cutFirst').disabled=n===0;$('#cutPrev').disabled=k<=0;$('#cutNext').disabled=k>=max;
-  CUT.coord=coord;cutHatchAxis.value='xyz'.indexOf(a);CUT.axis.set(0,0,0);CUT.axis[a]=1;CUT.planes[0].normal.copy(CUT.axis).multiplyScalar(sign);CUT.planes[0].constant=-sign*coord;cutFill.position.copy(b.getCenter(new THREE.Vector3()));cutFill.position[a]=coord;cutFill.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),CUT.axis.clone().multiplyScalar(-sign));const sz=b.getSize(new THREE.Vector3()),side=Math.max(.001,sz.length()*1.02);cutFill.scale.set(side,side,1);buildCutOutline();$('#cutValue').textContent=$('#cutAxis').value+' = '+fmt(coord,3)+' mm';$('#cutIslandInfo').textContent=a!=='z'?t('cutIslandZ'):CUT.historyError?t('cutIslandError'):CUT.pending?t('cutIslandProgress',{n:Math.max(0,cutHistory.done-cutHistory.first+1),total:cutHistory.wanted-cutHistory.first+1}):!CUT.verified?t('cutIslandUnknown',{n:CUT.islands||0}):t('cutIslandCount',{n:CUT.islands||0});return true;}
-function syncCutMaterials(){const planes=CUT.on?CUT.planes:null;for(const obj of [mesh,partFocus,partContext,partGhost,supObj,xyObj,zlObj])if(obj)obj.traverse(o=>{if(!o.material)return;for(const mat of Array.isArray(o.material)?o.material:[o.material])if(mat.clippingPlanes!==planes){mat.clippingPlanes=planes;mat.needsUpdate=true;}});}
-function renderCut(){if(!CUT.on||!CUT.box)return;const target=partFocus||mesh;if(!target)return;buildCutOutline();cutStencilMesh.geometry=target.geometry;cutStencilMesh.matrix.copy(target.matrixWorld);cutStencilMesh.matrixWorldNeedsUpdate=true;const prev=renderer.autoClear;renderer.autoClear=false;try{renderer.clearStencil();renderer.render(cutStencilScene,cam);renderer.render(cutFillScene,cam);renderer.render(cutOverlayScene,cam);}finally{renderer.autoClear=prev;}}
-function setCut(on){on=!!on&&!!mesh;if(on){if(S.brush!=='off'||S.faceMode)setBrush('off');clearHover();closeMeas();}CUT.on=on;$('#cutPanel').classList.toggle('hide',!on);$('#bCut').classList.toggle('on',on);$('#bCut').setAttribute('aria-pressed',String(on));$('#bCut').setAttribute('aria-expanded',String(on));if(on)updateCutPlane();else{CUT.box=null;cutStencilMesh.geometry=null;disposeCutOutline();cutStopHistory();}fitOverlays();redraw();}
-function cutStep(k){const s=$('#cutPos');s.value=String(Math.max(0,Math.min(Number(s.max),k)));updateCutPlane();redraw();}
-$('#cutFirst').onclick=()=>cutStep(1);$('#cutPrev').onclick=()=>cutStep(Number($('#cutPos').value)-1);$('#cutNext').onclick=()=>cutStep(Number($('#cutPos').value)+1);
-$('#bCut').onclick=()=>setCut(!CUT.on);$('#cutAxis').onchange=()=>{updateCutPlane();redraw();};$('#cutPos').oninput=()=>{updateCutPlane();redraw();};$('#cutFlip').onchange=()=>{updateCutPlane();redraw();};
 const buildUniform={value:new THREE.Vector3(1,1,1)},buildEnabled={value:0};
 function refreshBuildStatus(){const b=readVolume(),pl=S.curPl,enabled=$('#volumeOn').checked;buildEnabled.value=enabled&&b?1:0;if(b)buildUniform.value.set(b[0]/2,b[1]/2,b[2]);const el=$('#buildStatus');const axes=b&&pl?['X','Y','Z'].filter((a,i)=>[pl.w,pl.l,pl.H+pl.lift][i]>b[i]+1e-6):[];el.dataset.state=!enabled?'off':!b?'unknown':!pl?'idle':axes.length?'over':'fit';put(el,()=>{const v=readVolume(),p=S.curPl,active=$('#volumeOn').checked;if(!active)return t('volumeOff');if(!v)return t('volumeUnknown');let out=t('volumePlate',{x:fmt(v[0],2),y:fmt(v[1],2),z:fmt(v[2],2)});if(p){const a=['X','Y','Z'].filter((_,i)=>[p.w,p.l,p.H+p.lift][i]>v[i]+1e-6);out+='\n'+t(a.length?'volumeOver':'volumeFit',{axes:a.join(', ')})+'\n'+t('volumeModel',{x:fmt(p.w,2),y:fmt(p.l,2),z:fmt(p.H+p.lift,2)});if(a.length)out+='\n'+t('volumeRed');}return out;});redraw();}
 function installBuildShader(material){material.onBeforeCompile=shader=>{shader.uniforms.buildBounds=buildUniform;shader.uniforms.buildCheck=buildEnabled;shader.vertexShader='varying vec3 vBuildPos;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvBuildPos=(modelMatrix*vec4(transformed,1.0)).xyz;');shader.fragmentShader='uniform vec3 buildBounds;\nuniform float buildCheck;\nvarying vec3 vBuildPos;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(buildCheck>0.5 && (abs(vBuildPos.x)>buildBounds.x+0.000001 || abs(vBuildPos.y)>buildBounds.y+0.000001 || vBuildPos.z>buildBounds.z+0.000001 || vBuildPos.z< -0.000001)) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.0,0.015,0.025),0.90);');};material.customProgramCacheKey=()=> 'build-volume-v1';}
@@ -1379,7 +1222,41 @@ function fitCam() {
 function centerOn(c) { const f = axes()[2], off = c.clone().sub(cam.position); cam.position.add(off.addScaledVector(f, -off.dot(f))); keepDepth(); redraw(); }
 function recenter() { centerOn(modelCenter()); }
 function rotAbout(q, P) { cam.position.sub(P).applyQuaternion(q).add(P); cam.quaternion.premultiply(q); cam.updateMatrixWorld(); }
+// CATIA-inspired arcball: freeze the camera frame and pivot for each gesture.
+// A cursor returning to the starting point restores exactly the initial view.
+let catiaBall=null;
+function ballVector(x,y,b){
+  let u=(x-b.cx)/b.r,v=(b.cy-y)/b.r;
+  const l=Math.hypot(u,v);
+  if(l>1){u/=l;v/=l;return new V3(u,v,0);}
+  return new V3(u,v,Math.sqrt(Math.max(0,1-u*u-v*v)));
+}
+function startCatiaBall(e){
+  const rc=renderer.domElement.getBoundingClientRect(),p=NAV.P.clone().project(cam);
+  const b={cx:rc.left+(p.x+1)*rc.width/2,cy:rc.top+(1-p.y)*rc.height/2,
+    r:Math.max(1,.43*Math.min(rc.width,rc.height)),q:cam.quaternion.clone(),pos:cam.position.clone(),pivot:NAV.P.clone()};
+  const x=e.clientX-b.cx,y=b.cy-e.clientY;
+  b.roll=Math.hypot(x,y)>b.r;b.angle=Math.atan2(y,x);b.acc=0;
+  b.start=ballVector(e.clientX,e.clientY,b);catiaBall=b;
+}
+function orbitCatia(x,y){
+  const b=catiaBall;if(!b)return;
+  const d=new THREE.Quaternion();
+  if(b.roll){
+    const vx=x-b.cx,vy=b.cy-y;
+    if(Math.hypot(vx,vy)<b.r*.05)return;
+    const angle=Math.atan2(vy,vx),step=angle-b.angle;
+    b.acc+=Math.atan2(Math.sin(step),Math.cos(step));b.angle=angle;
+    d.setFromAxisAngle(new V3(0,0,1),b.acc);
+  }else d.setFromUnitVectors(b.start,ballVector(x,y,b));
+  // Model rotation is the inverse of camera rotation; work in the frozen camera frame.
+  const inv=d.invert(),world=b.q.clone().multiply(inv).multiply(b.q.clone().invert());
+  cam.position.copy(b.pos).sub(b.pivot).applyQuaternion(world).add(b.pivot);
+  cam.quaternion.copy(b.q).multiply(inv).normalize();cam.updateMatrixWorld(true);
+  cam.up.copy(axes()[1]);keepDepth();redraw();
+}
 function orbit(dx, dy) {
+  if(catiaBall){orbitCatia(NAV.x,NAV.y);return;}
   const k = 1.5 * Math.PI / cvH(), P = NAV.P, q = new THREE.Quaternion();
   const [r,u]=axes(), ax=u.multiplyScalar(-dx).addScaledVector(r,-dy), L=ax.length();
   if(L>0)rotAbout(q.setFromAxisAngle(ax.divideScalar(L),L*k),P);
@@ -1396,10 +1273,9 @@ function zoomAt(f, cx, cy) {
 const VIEWS = {iso: [[.45, -.75, .48], [0, 0, 1]], top: [[0, 0, 1], [0, 1, 0]], bottom: [[0, 0, -1], [0, 1, 0]], front: [[0, -1, 0], [0, 0, 1]], back: [[0, 1, 0], [0, 0, 1]], left: [[-1, 0, 0], [0, 0, 1]], right: [[1, 0, 0], [0, 0, 1]]};
 function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); applyProj(); fitOverlays(); }
 new ResizeObserver(resize).observe(view);
-(function loop() { if (window.__analyzerFailed) return; requestAnimationFrame(loop); if (needs) { needs = false; try { syncPartVisibility(); if(CUT.on)updateCutPlane(); syncCutMaterials(); renderer.render(scene, cam); if(CUT.on)renderCut(); drawWorldAxes(); drawOrbitMarker(); } catch (e) { window.__analyzerFailed = true; window.showAnalyzerError(e); } } })();
+(function loop() { if (window.__analyzerFailed) return; requestAnimationFrame(loop); if (needs) { needs = false; try { syncPartVisibility(); renderer.render(scene, cam); drawWorldAxes(); drawOrbitMarker(); } catch (e) { window.__analyzerFailed = true; window.showAnalyzerError(e); } } })();
 
 function buildMesh() {
-  if(CUT.on)setCut(false);
   disposePartFocus();
   clearHover();
   if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
@@ -1628,7 +1504,6 @@ function queueHover(e){if(!hoverMode()||!mesh||S.busy||e.pointerType==='touch')r
 // Maus: links drehen, rechts verschieben, Rad zoomen. Beim Malen: links malen, Mitte drehen, rechts verschieben.
 const isPaint = () => S.brush === 'vis' || S.brush === 'pref' || S.brush === 'erase';
 function setBrush(b) {
-  if(b!=='off'&&CUT.on)setCut(false);
   if(b!=='off')clearPartFocus();
   clearHover();
   if (S.faceMode) setFaceMode(null); S.brush = b;
@@ -1698,24 +1573,54 @@ function paintAt(e, fill) {
   if (ch.length) { colorize(ch); markDirty('dirtyMark'); }
   if (fill) showSel(ch.length);
 }
-// Maus/Touch: links bearbeiten, rechts um Cursor-Oberflächenpunkt drehen, Mitte verschieben, Rad zoomen
+// Mouse navigation profiles; independent of analysis and rendering.
+const mouseProfiles={
+ de:{mouseProfile:'Maussteuerung',mouseOriginal:'Standard (Baba-G)',common:'Links: auswählen, messen, malen · Mausrad: Zoom · linker Doppelklick: zentrieren · Esc: Bearbeitung verlassen.',catia:'Mitte halten: verschieben. Mitte + links/rechts halten: drehen. Seitentaste loslassen, Mitte halten und vertikal bewegen: zoomen. Mitte kurz klicken: Oberflächenpunkt zentrieren und als Drehzentrum setzen. Innerhalb der Kugel: räumlich drehen; außerhalb beginnen: um die Blickachse drehen.',solidworks:'Mitte ziehen: drehen. Strg + Mitte: verschieben. Umschalt + Mitte: zoomen.',fusion:'Mitte ziehen: verschieben. Umschalt + Mitte: drehen.',freecad:'Mitte ziehen: verschieben. Mitte + links/rechts halten: drehen. Mitte kurz klicken: Drehzentrum setzen. Innerhalb der Kugel: räumlich drehen; außerhalb beginnen: um die Blickachse drehen.'},
+ en:{mouseProfile:'Mouse controls',mouseOriginal:'Default (Baba-G)',common:'Left: select, measure, paint · wheel: zoom · left double click: center · Esc: exit editing.',catia:'Hold middle: pan. Hold middle + left/right: orbit. Release side button while holding middle and move vertically: zoom. Middle click: center the surface point and set it as the rotation center. Inside sphere: 3D orbit; start outside: roll around view axis.',solidworks:'Middle drag: orbit. Ctrl + middle: pan. Shift + middle: zoom.',fusion:'Middle drag: pan. Shift + middle: orbit.',freecad:'Middle drag: pan. Hold middle + left/right: orbit. Middle click: set rotation center. Inside sphere: 3D orbit; start outside: roll around view axis.'},
+ tr:{mouseProfile:'Fare kontrolü',mouseOriginal:'Varsayılan (Baba-G)',common:'Sol: seç, ölç, boya · tekerlek: yakınlaştır · sol çift tıklama: ortala · Esc: düzenlemeden çık.',catia:'Orta basılı: kaydır. Orta + sol/sağ basılı: döndür. Orta basılıyken yan tuşu bırakıp dikey hareket ettir: yakınlaştır. Orta tık: yüzey noktasını ortala ve dönme merkezi olarak ayarla. Küre içinde 3B dönüş; dışında başlat: bakış ekseni etrafında dön.',solidworks:'Orta sürükle: döndür. Ctrl + orta: kaydır. Shift + orta: yakınlaştır.',fusion:'Orta sürükle: kaydır. Shift + orta: döndür.',freecad:'Orta sürükle: kaydır. Orta + sol/sağ basılı: döndür. Orta tık: yüzey noktasını ortala ve dönme merkezi olarak ayarla. Küre içinde 3B dönüş; dışında başlat: bakış ekseni etrafında dön.'}
+};
+const originalNavHelp={};for(const l of Object.keys(mouseProfiles)){originalNavHelp[l]=I18N[l].h_nav;Object.assign(I18N[l],{mouseProfile:mouseProfiles[l].mouseProfile,mouseOriginal:mouseProfiles[l].mouseOriginal});}
+const profileEl=$('#mouseProfile');
+let mouseProfile='original';try{const p=localStorage.getItem('babaG.mouseProfile');if([...profileEl.options].some(o=>o.value===p))mouseProfile=p;}catch(e){}
+profileEl.value=mouseProfile;
+function updateMouseHelp(){for(const l of Object.keys(mouseProfiles)){const m=mouseProfiles[l];I18N[l].h_nav=mouseProfile==='original'?originalNavHelp[l]:m[mouseProfile]+' '+m.common;}profileEl.title=I18N[LANG].h_nav;profileEl.setAttribute('aria-label',mouseProfiles[LANG].mouseProfile);}
+profileEl.onchange=()=>{resetMouseDrag();mouseProfile=profileEl.value;try{localStorage.setItem('babaG.mouseProfile',mouseProfile);}catch(e){}updateMouseHelp();};
+let cadMiddle=false,cadChord=false,cadZoom=false,cadUsed=false,cadAnchor=null;
+function resetCadDrag(){cadMiddle=false;cadChord=false;cadZoom=false;cadUsed=false;cadAnchor=null;catiaBall=null;}
+function resetMouseDrag(){if(painting)cancelStroke();activePointer=null;activeButton=-1;NAV.mode=null;NAV.pts.clear();touchGesture=false;resetCadDrag();clearHover();redraw();}
+function cadMiddleMode(e){
+  if(mouseProfile==='solidworks')return e.ctrlKey?'pan':e.shiftKey?'zoom':'rot';
+  if(mouseProfile==='fusion')return e.shiftKey?'rot':'pan';
+  const chord=!!(e.buttons&3);
+  if(chord){cadUsed=true;cadChord=true;cadZoom=false;return 'rot';}
+  if(cadChord){cadChord=false;cadZoom=mouseProfile==='catia';}
+  return cadZoom?'zoom':'pan';
+}
+function syncCadMiddle(e){const next=cadMiddleMode(e);if(next===NAV.mode)return false;NAV.x=e.clientX;NAV.y=e.clientY;cadUsed=true;if(next==='rot')startOrbit(e);else{catiaBall=null;NAV.mode=next;if(next==='zoom')cadAnchor=[e.clientX,e.clientY];redraw();}return true;}
+// Maus/Touch: Standardprofil unverändert; CAD-Profile nur für Maus/Trackpad.
 const cv = renderer.domElement;
 // One raycast at the beginning of each drag; do not chase the moving cursor.
 function surfacePivot(e){
-  if(CUT.on)return null;
   if(!mesh||!S.curPl)return null;
   const r=cv.getBoundingClientRect();if(!(r.width>0&&r.height>0))return null;
   const x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;
   if(Math.abs(x)>1||Math.abs(y)>1)return null;
   cam.updateMatrixWorld(true);mesh.updateMatrixWorld(true);
   ndc.set(x,y);ray.setFromCamera(ndc,cam);
-  const hit=ray.intersectObject(partFocus||mesh,false)[0];
+  const hit=ray.intersectObject(partFocus||mesh,false)[0]||(mouseProfile==='catia'&&partFocus&&partContext?ray.intersectObject(partContext,false)[0]:null);
   return hit&&hit.point?hit.point.clone():null;
 }
 function startOrbit(e){
-  const hit=surfacePivot(e);
-  if(hit)NAV.lastPivot=hit.clone();
-  NAV.P.copy(hit||NAV.lastPivot||focusedCenter()||modelCenter());
+  catiaBall=null;
+  if(mouseProfile==='catia'&&cadMiddle&&e.pointerType!=='touch'){
+    // CATIA uses the explicitly centered point, not the surface below each drag.
+    NAV.P.copy(NAV.lastPivot||focusedCenter()||modelCenter());
+    startCatiaBall(e);
+  }else{
+    const hit=surfacePivot(e);
+    if(hit)NAV.lastPivot=hit.clone();
+    NAV.P.copy(hit||NAV.lastPivot||focusedCenter()||modelCenter());
+  }
   NAV.mode='rot';redraw();
 }
 function drawOrbitMarker(){
@@ -1724,7 +1629,8 @@ function drawOrbitMarker(){
   const p=NAV.P.clone().project(cam),w=cvW(),h=cvH(),x=(p.x+1)*w/2,y=(1-p.y)*h/2;
   if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(p.x)>1||Math.abs(p.y)>1||Math.abs(p.z)>1){el.innerHTML='';return;}
   el.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  el.innerHTML=`<g transform="translate(${x} ${y})" fill="none"><circle r="8" stroke="#17191e" stroke-width="4"/><circle r="8" stroke="#ffcf55" stroke-width="2"/><path d="M-12 0H-5M5 0H12M0 -12V-5M0 5V12" stroke="#17191e" stroke-width="4"/><path d="M-12 0H-5M5 0H12M0 -12V-5M0 5V12" stroke="#ffcf55" stroke-width="2"/><circle r="2" fill="#ffcf55"/></g>`;
+  const ball=catiaBall?`<circle r="${catiaBall.r}" stroke="#e1c573" stroke-opacity=".65" stroke-width="1"/><circle r="${catiaBall.r}" stroke="#15171b" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 7"/>`:'';
+  el.innerHTML=`<g transform="translate(${x} ${y})" fill="none">${ball}<circle r="8" stroke="#17191e" stroke-width="4"/><circle r="8" stroke="#ffcf55" stroke-width="2"/><path d="M-12 0H-5M5 0H12M0 -12V-5M0 5V12" stroke="#17191e" stroke-width="4"/><path d="M-12 0H-5M5 0H12M0 -12V-5M0 5V12" stroke="#ffcf55" stroke-width="2"/><circle r="2" fill="#ffcf55"/></g>`;
 }
 function cancelStroke(){pend=null;if(stroke&&S.M){const ch=[];for(const [t,v] of stroke){S.vis[t]=v&1;S.pref[t]=v>>1;ch.push(t);}stroke=null;painting=false;if(mesh&&ch.length)colorize();}painting=false;updUndo();}
 cv.addEventListener('pointerdown', e => {
@@ -1738,7 +1644,10 @@ cv.addEventListener('pointerdown', e => {
   if(activePointer!==null)return;
   activePointer=e.pointerId;activeButton=e.button;clickMoved=false;
   NAV.x=NAV.x0=e.clientX;NAV.y=NAV.y0=e.clientY;NAV.mode=null;
-  if(e.button===2){startOrbit(e);}
+  if(e.pointerType!=='touch'&&mouseProfile!=='original'&&e.button===1){
+    resetCadDrag();cadMiddle=true;cadAnchor=[e.clientX,e.clientY];syncCadMiddle(e);cadUsed=false;
+  }
+  else if(e.button===2){if(mouseProfile==='original'||e.pointerType==='touch')startOrbit(e);}
   else if(e.button===1){NAV.mode='pan';}
   else if(e.button===0){
     if(isPaint()&&mesh&&!S.busy&&S.tool==='brush'){beginStroke();painting=true;paintAt(e);}
@@ -1754,16 +1663,28 @@ cv.addEventListener('pointermove', e=>{
   }
   if(activePointer===null){if(!e.buttons)queueHover(e);return;}
   if(e.pointerId!==activePointer)return;
-  if(Math.hypot(e.clientX-NAV.x0,e.clientY-NAV.y0)>=4)clickMoved=true;
+  if(cadMiddle){if(!(e.buttons&4)){endNav(e);return;}if(syncCadMiddle(e))return;}
+  const moved=Math.hypot(e.clientX-NAV.x0,e.clientY-NAV.y0)>=4;
+  // In CATIA, a short middle click centers the originally picked point.
+  // Ignore hand jitter until the pan threshold is crossed, then apply the full drag.
+  if(cadMiddle&&mouseProfile==='catia'&&NAV.mode==='pan'&&!cadUsed&&!clickMoved&&!moved)return;
+  if(moved)clickMoved=true;
   if(painting){if(!pend)requestAnimationFrame(()=>{if(pend&&painting)paintAt(pend);pend=null;});pend=e;return;}
   const dx=e.clientX-NAV.x,dy=e.clientY-NAV.y;NAV.x=e.clientX;NAV.y=e.clientY;
-  if(NAV.mode==='rot')orbit(dx,dy);else if(NAV.mode==='pan')pan(dx,dy);
+  if(NAV.mode==='rot')orbit(dx,dy);else if(NAV.mode==='pan')pan(dx,dy);else if(NAV.mode==='zoom'&&cadMiddle&&cadAnchor){zoomAt(Math.exp(Math.max(-300,Math.min(300,dy))*.009),...cadAnchor);}
 });
 function endNav(e){
   if(NAV.mode==='rot')redraw();
   NAV.pts.delete(e.pointerId);
   if(touchGesture){if(NAV.pts.size===0){touchGesture=false;activePointer=null;activeButton=-1;NAV.mode=null;NAV.pinch=0;}else if(NAV.pts.size<2){NAV.mode=null;NAV.pinch=0;}return;}
   if(e.pointerId!==activePointer)return;
+  if(cadMiddle){
+    if((e.type==='pointerup'||e.type==='mouseup')&&activeButton===1&&!cadUsed&&!clickMoved&&Math.hypot(e.clientX-NAV.x0,e.clientY-NAV.y0)<4&&(mouseProfile==='catia'||mouseProfile==='freecad')){
+      const hit=surfacePivot(mouseProfile==='catia'?{clientX:NAV.x0,clientY:NAV.y0}:e);
+      if(hit){NAV.lastPivot=hit.clone();NAV.P.copy(hit);centerOn(hit);}
+    }
+    resetCadDrag();
+  }
   if(e.type==='pointerup'&&activeButton===0&&e.button===0&&!clickMoved&&Math.hypot(e.clientX-NAV.x0,e.clientY-NAV.y0)<4&&!painting&&!S.busy){
     if(S.faceMode)pickPlateFace(e);else if(S.brush==='meas')measureAt(e);else if(isPaint()&&S.tool==='fill'&&mesh){beginStroke();paintAt(e,true);endStroke();}else if(S.brush==='off')selectPartAt(e);
   }
@@ -1771,16 +1692,19 @@ function endNav(e){
   painting=false;pend=null;activePointer=null;activeButton=-1;NAV.mode=null;clearHover();
   if(e.type==='pointerup'&&e.pointerType!=='touch')queueHover(e);
 }
-cv.addEventListener('pointerup',endNav);cv.addEventListener('pointercancel',endNav);cv.addEventListener('lostpointercapture',endNav);
+cv.addEventListener('pointerup',endNav);cv.addEventListener('pointercancel',endNav);cv.addEventListener('lostpointercapture',e=>{if(cadMiddle&&(e.buttons&4)){try{cv.setPointerCapture(e.pointerId);}catch(err){}return;}endNav(e);});
+cv.addEventListener('mousedown',e=>{if(cadMiddle&&(e.buttons&4)){syncCadMiddle(e);e.preventDefault();}});
+cv.addEventListener('mouseup',e=>{if(!cadMiddle)return;if(e.buttons&4){syncCadMiddle(e);e.preventDefault();}else{endNav({type:'mouseup',pointerId:activePointer,button:e.button,clientX:e.clientX,clientY:e.clientY,pointerType:'mouse'});e.preventDefault();}});
+window.addEventListener('blur',()=>{if(cadMiddle)resetMouseDrag();});
 cv.addEventListener('pointerleave',()=>{if(activePointer===null)clearHover();});
 cv.addEventListener('wheel',e=>{e.preventDefault();clearHover();const dy=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*400:e.deltaY;zoomAt(Math.exp(THREE.MathUtils.clamp(dy,-300,300)*.0012),e.clientX,e.clientY);},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('auxclick',e=>e.preventDefault());
 cv.addEventListener('dblclick',e=>{
-  if(e.button!==0||!mesh||isPaint()||S.faceMode||S.brush!=='off')return;
+  if(e.button!==0||e.buttons||!mesh||isPaint()||S.faceMode||S.brush!=='off')return;
   const hit=surfacePivot(e);if(hit){NAV.lastPivot=hit.clone();centerOn(hit);}
 });
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(CUT.on)setCut(false);clearPartFocus();if(painting)cancelStroke();activePointer=null;activeButton=-1;NAV.mode=null;redraw();NAV.pts.clear();touchGesture=false;clearHover();if(S.faceMode||S.brush!=='off')setBrush('off');closeMeas();});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;resetCadDrag();clearPartFocus();if(painting)cancelStroke();activePointer=null;activeButton=-1;NAV.mode=null;redraw();NAV.pts.clear();touchGesture=false;clearHover();if(S.faceMode||S.brush!=='off')setBrush('off');closeMeas();});
 // Standardansichten
 $('#vbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { const [o, u] = VIEWS[b.dataset.v]; setView(o, u); if(partFocus)fitPart(); } });
 [['#bMeas','meas'],['#bVis','vis'],['#bPref','pref'],['#bErase','erase']].forEach(([id,mode]) => { $(id).onclick = () => setBrush(S.brush === mode && !S.faceMode ? 'off' : mode); });
@@ -1879,7 +1803,7 @@ function drawWorldAxes(){
 }
 function setManualPanel(open){const panel=$('#manual'),btn=$('#manualToggle');panel.classList.toggle('hide',!open);btn.classList.toggle('on',open);btn.setAttribute('aria-expanded',String(open));fitOverlays();}
 $('#manualToggle').onclick=()=>setManualPanel($('#manual').classList.contains('hide'));
-function updateManualButtons(){pb.disabled=S.busy;pt.disabled=S.busy||!pb.value;[...PF,...VF,'volumeOn'].forEach(id=>$('#'+id).disabled=S.busy);const on=!!S.M&&!S.busy; $('#manualToggle').disabled=!on; $('#bCut').disabled=!on; for(const id of ['manualApply','faceTri','faceGroup','faceAngle',...manAxes.flatMap(a=>['mn'+a,'ms'+a])]) $('#'+id).disabled=!on; $('#manualBest').disabled=!on||!S.top.length;}
+function updateManualButtons(){pb.disabled=S.busy;pt.disabled=S.busy||!pb.value;[...PF,...VF,'volumeOn'].forEach(id=>$('#'+id).disabled=S.busy);const on=!!S.M&&!S.busy; $('#manualToggle').disabled=!on; for(const id of ['manualApply','faceTri','faceGroup','faceAngle',...manAxes.flatMap(a=>['mn'+a,'ms'+a])]) $('#'+id).disabled=!on; $('#manualBest').disabled=!on||!S.top.length;}
 function clampAngle(v){return Math.max(-180,Math.min(180,v));}
 function parseAngle(text){const raw=String(text).trim().replace(',','.');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)&&Number.isFinite(Number(raw))?Number(raw):null;}
 function angleValue(el){return clampAngle(parseAngle(el.value)??Number(el.dataset.lastAngle??0));}
@@ -1921,7 +1845,7 @@ manAxes.forEach(k=>{
  num.addEventListener('blur',()=>{const v=parseAngle(num.value);if(v===null||v!==clampAngle(v))num.value=String(angleValue(num));});
 });
 $('#axesOn').onchange=redraw;$('#manualApply').onclick=()=>manualEvaluate();$('#manualBest').onclick=()=>{if(S.top[0])select(S.top[0]);};
-function setFaceMode(mode){if(mode&&CUT.on)setCut(false);if(mode)clearPartFocus();clearHover();S.faceMode=mode;if(mode)setManualPanel(true);$('#faceTri').classList.toggle('on',mode==='tri');$('#faceGroup').classList.toggle('on',mode==='group');$('#faceCancel').classList.toggle('hide',!mode);put($('#faceInfo'),()=>t(mode?'facePick':'faceIdle'));}
+function setFaceMode(mode){if(mode)clearPartFocus();clearHover();S.faceMode=mode;if(mode)setManualPanel(true);$('#faceTri').classList.toggle('on',mode==='tri');$('#faceGroup').classList.toggle('on',mode==='group');$('#faceCancel').classList.toggle('hide',!mode);put($('#faceInfo'),()=>t(mode?'facePick':'faceIdle'));}
 $('#faceTri').onclick=()=>{if(S.M&&!S.busy){const m=S.faceMode==='tri'?null:'tri';setBrush('off');setFaceMode(m);}};
 $('#faceGroup').onclick=()=>{if(S.M&&!S.busy){const m=S.faceMode==='group'?null:'group';setBrush('off');setFaceMode(m);}};
 $('#faceCancel').onclick=()=>setFaceMode(null);$('#faceAngle').addEventListener('input',clearHover);
@@ -2130,8 +2054,9 @@ addEventListener('scroll', hideTip, true);
 
 /* ---------- Sprache + Hilfe ---------- */
 function applyLang() {
+  updateMouseHelp();
   fillPrinterBrands(pb.value,pt.value);volumeMeta();refreshBuildStatus();
-  document.documentElement.lang = LANG; document.title = t('title'); $('#cutPos').setAttribute('aria-label',t('cutPos')); if(CUT.on)updateCutPlane();
+  document.documentElement.lang = LANG; document.title = t('title');
   document.querySelectorAll('[data-t]').forEach(el => writeLabel(el,t(el.dataset.t)));
   document.querySelectorAll('[data-th]').forEach(el => el.innerHTML = t(el.dataset.th));
   WK.forEach(k => $('#w_' + k).setAttribute('aria-label', t('w_' + k)));
