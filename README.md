@@ -8,6 +8,22 @@
 
 A free, browser-based tool for **MSLA, LCD and DLP resin 3D printers**. No installation, no account – your STL files stay on your computer.
 
+## What's new in v2.0.18 (test build)
+
+- The view cube follows the 3D camera. Drag the cube to rotate the model, or double-click a face to snap to a standard view.
+- Toolbars can be moved inside the preview and dock vertically at either side.
+- The eraser and clear actions apply to the active marking scope. Texture markings have their own visibility switch.
+- Apply procedural 3D relief to marked faces, including honeycomb, perforations, tread plate and non-skid patterns. Choose raised or recessed geometry.
+- The brush radius goes down to 0.02 mm, the texture memory budget defaults to 8 GiB, and the in-app help covers the new controls.
+
+### Deutsch
+
+- Der Ansichtenwürfel folgt der 3D-Kamera. Ziehen dreht das Modell. Ein Doppelklick auf eine Würfelfläche richtet die Kamera exakt aus.
+- Werkzeugleisten lassen sich frei verschieben und am linken oder rechten Vorschau­rand senkrecht andocken.
+- Radieren und Löschen wirken auf die aktive Markierung. Texturflächen lassen sich separat ein- und ausblenden.
+- Auf markierten Flächen lassen sich erhabene oder vertiefte 3D-Reliefs erzeugen, etwa Waben, Lochmuster, Riffelblech und Antirutschbeläge.
+- Der Pinselradius beginnt bei 0,02 mm. Das Textur-Speicherbudget startet mit 8 GiB. Die Bedienhilfe erklärt die neuen Steuerelemente.
+
 ## Main purpose: detect voxel lines and layer lines before printing
 - **Pixel steps (XY voxel lines)** from the LCD pixel grid and **layer steps (Z layer lines)** from the layer height are drawn as the actual lines on your model.
 - Built-in **printer database** with pixel sizes for Elegoo, Anycubic, Phrozen, Creality, UniFormation and more – or enter your own values.
