@@ -8,6 +8,18 @@
 
 A free, browser-based tool for **MSLA, LCD and DLP resin 3D printers**. No installation, no account – your STL files stay on your computer.
 
+## What's new in v2.0.21 (test build)
+
+- Honeycomb and rectangular reliefs can use the original STL triangulation for their cell surfaces in planar or UV projection.
+- The cell floor is clipped at the pattern outline. Its side walls reuse the same boundary vertices.
+- This test build extends the triangle search slightly at the outline and reports specific trimming and boundary failures.
+
+### Deutsch
+
+- Waben- und Rechteckreliefs können für ihre Zellflächen die Dreiecksaufteilung der Ausgangs-STL übernehmen. Die Option unterstützt Planar- und UV-Projektion.
+- Die Zellflächen werden an der Musterkontur zugeschnitten. Die Seitenwände verwenden dieselben Randpunkte.
+- Die Testversion erweitert die Suche nach betroffenen Dreiecken geringfügig und meldet konkrete Fehler beim Zuschnitt und am Rand.
+
 ## What's new in v2.0.18 (test build)
 
 - The view cube follows the 3D camera. Drag the cube to rotate the model, or double-click a face to snap to a standard view.
