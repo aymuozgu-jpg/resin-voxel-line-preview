@@ -74,6 +74,10 @@ Reliefs können erhaben oder vertieft sein, unabhängig invertiert, nachträglic
 
 [**Tool starten – VC2.1.21**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/)
 
+## Credits
+
+Special thanks to **Hakkı Bulut** for beta testing.
+
 ## License
 
 MIT – see [LICENSE](LICENSE).
