@@ -1,62 +1,79 @@
-# Voxel & Layer Line Analyzer – resin voxel line and layer line preview
+# Voxel & Layer Line Analyzer
 
-**See voxel lines (pixel stair stepping) and layer lines on your STL before you resin print – and orient the model so they end up where they don't matter.**
+**Preview voxel lines and layer lines before resin printing — and create real, editable 3D surface reliefs directly on your STL models.**
 
-👉 **Open the tool:** https://aymuozgu-jpg.github.io/resin-voxel-line-preview/
+[**Open the free browser tool · VC2.1.21**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/) · [Download standalone HTML](https://raw.githubusercontent.com/aymuozgu-jpg/resin-voxel-line-preview/main/index.html)
 
-![Voxel & Layer Line Analyzer – green/yellow/red visibility map of voxel lines and layer lines on a 3D model](og-image.png)
+No installation required. English · Deutsch · Türkçe.
 
-A free, browser-based tool for **MSLA, LCD and DLP resin 3D printers**. No installation, no account – your STL files stay on your computer.
+## New: Real 3D reliefs for resin printing and scale modelling
 
-## What's new in v2.0.21 (test build)
+Add fine surface detail to existing STL meshes without rebuilding the model in a CAD application. Unlike a visual texture, the generated relief is **real three-dimensional geometry** and is included in the exported STL.
 
-- Honeycomb and rectangular reliefs can use the original STL triangulation for their cell surfaces in planar or UV projection.
-- The cell floor is clipped at the pattern outline. Its side walls reuse the same boundary vertices.
-- This test build extends the triangle search slightly at the outline and reports specific trimming and boundary failures.
+![Three actual honeycomb relief meshes: raised ribs, recessed grooves and inverted raised cells](docs/images/relief-modes.webp)
 
-### Deutsch
+- **Raised or recessed:** independently choose embossing/engraving and invert the pattern.
+- **Pattern library:** honeycomb, circular and rectangular perforation-style textures, expanded metal, tread plate, non-skid coating and image-based reliefs.
+- **Precise controls:** adjust pattern dimensions, depth, width and rotation in millimetres; select target surfaces and inspect the live projection before applying.
+- **Editable relief history:** click an existing relief to change its parameters or delete it individually. Save frequently used parameter sets as presets.
+- **Mesh validation:** the generated candidate is checked before it replaces the previous geometry. Export the resulting model as binary or ASCII STL.
 
-- Waben- und Rechteckreliefs können für ihre Zellflächen die Dreiecksaufteilung der Ausgangs-STL übernehmen. Die Option unterstützt Planar- und UV-Projektion.
-- Die Zellflächen werden an der Musterkontur zugeschnitten. Die Seitenwände verwenden dieselben Randpunkte.
-- Die Testversion erweitert die Suche nach betroffenen Dreiecken geringfügig und meldet konkrete Fehler beim Zuschnitt und am Rand.
+![Actual mesh examples showing a plain surface, recessed circular pattern and raised tread plate](docs/images/relief-patterns.webp)
 
-## What's new in v2.0.18 (test build)
+*The examples above were generated using VC2.1.21 on a generic test mesh and rendered for illustration. Gold highlights the displaced regions. They are not photographs of printed parts.*
 
-- The view cube follows the 3D camera. Drag the cube to rotate the model, or double-click a face to snap to a standard view.
-- Toolbars can be moved inside the preview and dock vertically at either side.
-- The eraser and clear actions apply to the active marking scope. Texture markings have their own visibility switch.
-- Apply procedural 3D relief to marked faces, including honeycomb, perforations, tread plate and non-skid patterns. Choose raised or recessed geometry.
-- The brush radius goes down to 0.02 mm, the texture memory budget defaults to 8 GiB, and the in-app help covers the new controls.
+### Keep your reliefs editable with the native `.BabaG` project format
 
-### Deutsch
+Save and reopen a project with its model, surface markings, scale, placement and relief recipes. The new delta format keeps the original mesh once and stores references and changed coordinates for the generated mesh, together with the parameters needed to edit or delete individual reliefs after reopening.
 
-- Der Ansichtenwürfel folgt der 3D-Kamera. Ziehen dreht das Modell. Ein Doppelklick auf eine Würfelfläche richtet die Kamera exakt aus.
-- Werkzeugleisten lassen sich frei verschieben und am linken oder rechten Vorschau­rand senkrecht andocken.
-- Radieren und Löschen wirken auf die aktive Markierung. Texturflächen lassen sich separat ein- und ausblenden.
-- Auf markierten Flächen lassen sich erhabene oder vertiefte 3D-Reliefs erzeugen, etwa Waben, Lochmuster, Riffelblech und Antirutschbeläge.
-- Der Pinselradius beginnt bei 0,02 mm. Das Textur-Speicherbudget startet mit 8 GiB. Die Bedienhilfe erklärt die neuen Steuerelemente.
+Use **STL** for printing and interoperability; use **BabaG** to continue editing later. Standard STL export contains the resulting geometry, not the native editing history or colour markings.
 
-## Main purpose: detect voxel lines and layer lines before printing
-- **Pixel steps (XY voxel lines)** from the LCD pixel grid and **layer steps (Z layer lines)** from the layer height are drawn as the actual lines on your model.
-- Built-in **printer database** with pixel sizes for Elegoo, Anycubic, Phrozen, Creality, UniFormation and more – or enter your own values.
-- Lines are rated by their **real spacing on the surface**: the closer the lines, the less visible. Set your visibility limit; finer lines are hidden.
-- **Traffic-light map** colours the surface green / yellow / red by how visible the steps will be, with surface percentages to compare orientations.
-- **Measure tool** shows the line spacing at any spot – compare with a real print to calibrate the limit for your printer and resin.
-- Paint **visible faces** and **preferred support areas**.
-- **Manual orientation** with X/Y/Z angles and **“lay face on build plate”**.
+## The original focus: see the lines before you print
 
-## Secondary: automatic print orientation suggestions
-- Weight the criteria yourself: print height/time, supports, peel force, layer lines, pixel lines, supports on visible faces.
-- Searches hundreds of orientations, including rotation about the vertical axis to line walls up with the pixel grid, and suggests the **top 5 print orientations**.
-- Exports the **rotated STL** for any resin slicer (CHITUBOX, Lychee, PrusaSlicer, …).
+![Voxel and layer line analysis in the 3D preview](og-image.png)
 
-## More
-- Robust STL import (binary and ASCII) with automatic repair of flipped normals, empty and duplicate triangles; handles millions of triangles.
-- Orthographic view with slicer-like controls; English, German and Turkish.
-- Works offline if `three.min.js` (three.js r147) is saved next to `index.html`.
+Resin prints can show two different kinds of visible stair-stepping:
 
-**Limitations:** antialiasing / greyscale / image blur are not simulated yet. Visibility limits depend on printer, resin and settings – calibrate once with the measure tool on a test print. The display is a geometric prediction, not a guarantee.
+- **Layer lines:** caused by the vertical layer height and inclined surfaces.
+- **Voxel / pixel lines:** caused by the finite XY pixel grid of an MSLA printer, including near-vertical walls that may show prominent steps even with a fine layer height.
 
-Feedback, test prints and measured limits from other printers are welcome – please open an issue or a discussion.
+The analyzer estimates where these lines become visible, based on the model geometry, printer pixel dimensions, layer height and adjustable visibility thresholds. A colour-coded visibility map and surface statistics help compare print orientations.
 
-*Keywords: resin 3D printing, voxel lines, pixel lines, layer lines, stair stepping, staircase effect, print orientation, auto orientation, MSLA, LCD, DLP, SLA, STL, surface quality, miniatures, scale models.*
+### Other tools
+
+- Printer presets and configurable XY pixel size / Z layer height.
+- Interactive layer and pixel-step visualization, distance measurement and section views.
+- Mark important visible surfaces and preferred support regions; compare orientation suggestions and manually refine the arrangement.
+- Shaded, wireframe and shaded-with-edges views; maximized 3D workspace with STL / BabaG drag-and-drop.
+- Adaptive memory-budget estimate for larger models, with guidance if the automatic limit is exceeded.
+
+The goal is to **complement your slicer**, not to replace it. The visibility estimate is a geometric prediction, not a simulation of resin exposure, anti-aliasing, grey levels, curing, supports or the final printed surface. Reliefs also depend on mesh quality and their dimensions; verify the exported STL in your normal printing workflow.
+
+## Quick start
+
+1. Open the browser tool and drop an STL into the 3D viewport.
+2. Select your printer and layer height. Inspect voxel and layer lines; adjust orientation if necessary.
+3. For surface detail, open the **Texture / Relief** tools, select target surfaces and choose a pattern.
+4. Set the dimensions, direction and depth, inspect the preview, and generate the relief.
+5. Save a `.BabaG` project to keep it editable or export the finished STL for your slicer.
+
+## What's new in VC2.1.21
+
+- Native BabaG projects now preserve editable relief history using a delta representation.
+- Raised/recessed and inverted pattern combinations have independent controls, improved contour handling and validated mesh generation, including clipped edge cells.
+- Background mesh validation, automatic memory budgeting, GPU edge display and direct file drop in a maximized 3D view.
+- Consolidated version history and codebase synchronized with the independently reviewed VCL2.1.21 development version.
+
+The in-app changelog next to the version number provides a concise history in all three languages.
+
+## Deutsch
+
+Der **Voxel & Layer Line Analyzer** macht potenziell sichtbare Pixel- und Schichtstufen bereits vor dem Resindruck erkennbar. Das neue Relief-Werkzeug erzeugt echte, druckbare Geometriedetails direkt auf ausgewählten STL-Flächen – etwa Waben, Trittblech, Lochmuster oder Anti-Skid-Strukturen.
+
+Reliefs können erhaben oder vertieft sein, unabhängig invertiert, nachträglich geändert und einzeln gelöscht werden. Mit dem nativen **BabaG-Format** bleiben Grundnetz, Markierungen und Generierungsparameter auch nach dem Speichern und erneuten Laden erhalten.
+
+[**Tool starten – VC2.1.21**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/)
+
+## License
+
+MIT – see [LICENSE](LICENSE).
