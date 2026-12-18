@@ -2,7 +2,9 @@
 
 **Preview voxel lines and layer lines before resin printing — and create real, editable 3D surface reliefs directly on your STL models.**
 
-[**Open the free browser tool · VC2.1.21**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/) · [Download standalone HTML](https://raw.githubusercontent.com/aymuozgu-jpg/resin-voxel-line-preview/main/index.html)
+[**Open the free browser tool · VC2.1.24**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/) · [Download standalone HTML](https://raw.githubusercontent.com/aymuozgu-jpg/resin-voxel-line-preview/main/index.html)
+
+**Offline use** — Right-click “Download standalone HTML”, choose “Save link as…” and save the file as `index.html`. Open it in a WebGL-enabled browser. Three.js is included, so even the first launch works without an internet connection.
 
 No installation required. English · Deutsch · Türkçe.
 
@@ -57,7 +59,14 @@ The goal is to **complement your slicer**, not to replace it. The visibility est
 4. Set the dimensions, direction and depth, inspect the preview, and generate the relief.
 5. Save a `.BabaG` project to keep it editable or export the finished STL for your slicer.
 
-## What's new in VC2.1.21
+## What's new in VC2.1.24
+
+- Use the analyzer offline with a single HTML file.
+- Red diamonds mark island starts and light blue circles mark overhang supports. In section view, click either marker to inspect its exact layer.
+- Orientation ranking prioritizes fewer island starts, then lower overhang support effort, then the remaining weighted criteria.
+- Drag the marker on the cross-sectional area graph to locate the corresponding plane on the model, including in the maximized view.
+
+### Earlier changes in VC2.1.21
 
 - Native BabaG projects now preserve editable relief history using a delta representation.
 - Raised/recessed and inverted pattern combinations have independent controls, improved contour handling and validated mesh generation, including clipped edge cells.
@@ -72,7 +81,11 @@ Der **Voxel & Layer Line Analyzer** macht potenziell sichtbare Pixel- und Schich
 
 Reliefs können erhaben oder vertieft sein, unabhängig invertiert, nachträglich geändert und einzeln gelöscht werden. Mit dem nativen **BabaG-Format** bleiben Grundnetz, Markierungen und Generierungsparameter auch nach dem Speichern und erneuten Laden erhalten.
 
-[**Tool starten – VC2.1.21**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/)
+**Offline nutzen** — Den Downloadlink oben mit der rechten Maustaste anklicken, „Link speichern unter …“ wählen und die Datei als `index.html` speichern. Zum Starten genügt ein Doppelklick. Three.js ist eingebettet.
+
+Rote Rauten markieren Inselstarts, hellblaue Kreise die Stützen für Überhänge. Im Schnitt springt ein Klick auf die Markierung zur passenden Schicht. Die Ausrichtungssuche bevorzugt zuerst weniger Inselstarts und danach geringeren Stützaufwand. Mit dem Schieber im Querschnittsdiagramm lässt sich die zugehörige Ebene am Modell anzeigen.
+
+[**Tool starten – VC2.1.24**](https://aymuozgu-jpg.github.io/resin-voxel-line-preview/)
 
 ## Credits
 
